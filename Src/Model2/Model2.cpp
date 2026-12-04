@@ -3722,6 +3722,14 @@ Result CModel2::Init(const Game &game, const ROMSet &rom_set)
   std::cout << "    Extra Hardware: " << Util::Format(", ").Join(extra_hw) << std::endl;
   std::cout << std::endl;
 
+  // The outputs need the game, as Model 3's: its name in the start-up message (UDP broadcast) and in the answers to
+  // the clients (MAMEHooker's, BackForceFeeder's), which pick their profile by it
+  if (m_outputs)
+  {
+    m_outputs->SetGame(m_game);
+    m_outputs->Attached();
+  }
+
   InfoLog("Model 2: %s initialized.", m_game.title.c_str());
   return Result::OKAY;
 }
