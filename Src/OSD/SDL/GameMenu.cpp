@@ -1918,6 +1918,14 @@ namespace GameMenu
     SettingSlider(config, "MusicVolume", "Music", 100, 0, 200, "%d %%");
     Wrapped("Music: the MPEG music board's (Model 3's Digital Sound Board, Star Wars Arcade's). Both change at once, "
             "as with the volume keys.");
+    const char *masterKey = s_game.platform == Game::PLATFORM_MODEL1 ? "MasterVolumeModel1" :
+                            s_game.platform == Game::PLATFORM_MODEL2 ? "MasterVolumeModel2" : "MasterVolumeModel3";
+    const char *masterLabel = s_game.platform == Game::PLATFORM_MODEL1 ? "Model 1 master" :
+                              s_game.platform == Game::PLATFORM_MODEL2 ? "Model 2 master" : "Model 3 master";
+    SettingSlider(config, masterKey, masterLabel, 100, 0, 400, "%d %%");
+    Wrapped((std::string("The whole mix of this platform's games, after Sound and Music (") + masterKey +
+             ", up to 400 %: a stereo output averages the front and rear channels). Past full scale the sound clips: "
+             "raise it by ear.").c_str());
     SettingCheck(config, "FlipStereo", "Swap left and right", false);
 
     Header("Output");

@@ -1529,7 +1529,8 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
   values.push_back(number("PanelSpring"));
   // The Sound, Emulation and network pages'
   auto text = [](const char *key) { return std::make_pair(std::string(key), s_runtime_config[key].ValueAs<std::string>()); };
-  for (const char *key : { "SoundVolume", "MusicVolume", "NbSoundChannels", "PowerPCFrequency", "Transparency", "PortIn", "PortOut" })
+  for (const char *key : { "SoundVolume", "MusicVolume", "MasterVolumeModel1", "MasterVolumeModel2", "MasterVolumeModel3",
+                           "NbSoundChannels", "PowerPCFrequency", "Transparency", "PortIn", "PortOut" })
     values.push_back(number(key));
   for (const char *key : { "FlipStereo", "EmulateSound", "EmulateDSB", "New3DEngine", "QuadRendering", "HighLevelGeometrizer",
                            "MultiThreaded", "GPUMultiThreaded", "Network", "SimulateNet" })
@@ -1706,6 +1707,7 @@ int Supermodel(const Game &game, ROMSet *rom_set, IEmulator *Emu, CInputs *Input
 
   // Initialize audio system
   SetAudioType(game.audio);
+  SetAudioPlatform(game.platform);
   if (Result::OKAY != OpenAudio(s_runtime_config))
     return 1;
 
@@ -2550,6 +2552,10 @@ Util::Config::Node DefaultConfig()
   config.Set("EmulateDSB", true, "Sound");
   config.Set("SoundVolume", 100, "Sound", 0, 200);
   config.Set("MusicVolume", 100, "Sound", 0, 200);
+  // The whole mix by platform, after SoundVolume and MusicVolume, in % (0-400; past full scale it clips): Audio.cpp
+  config.Set("MasterVolumeModel1", 100, "Sound", 0, 400);
+  config.Set("MasterVolumeModel2", 100, "Sound", 0, 400);
+  config.Set("MasterVolumeModel3", 100, "Sound", 0, 400);
   // CDriveBoard
   config.Set("ForceFeedback", false, "ForceFeedback");
   // The drive board's program run by its Z80 (emulated), or its logic (simulated: EPR-18261 so far)

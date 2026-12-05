@@ -2100,6 +2100,25 @@ All settings are case sensitive.
 
     ----------------
 
+    Name:           MasterVolumeModel1
+                    MasterVolumeModel2
+                    MasterVolumeModel3
+
+    Argument:       Integer, 0 to 400 (percent; 100 by default).
+
+    Description:    The volume of the whole mix of the Model 1, Model 2 or
+                    Model 3 games (the platform of the game running), after
+                    SoundVolume and MusicVolume.  Those stop at 200 %, and a
+                    stereo output averages the game's front and rear channels
+                    (half the level of a game that plays on two of them): this
+                    one lets the games reach a front-end's level.  Past full
+                    scale the sound clips, so raise it by ear.  Set in
+                    [ Global ], or for one game in its section or its own
+                    file, or in the settings menu's Sound page (the running
+                    game's platform), where it changes at once.
+
+    ----------------
+
     Name:           ForceFeedback
 
     Argument:       Integer.

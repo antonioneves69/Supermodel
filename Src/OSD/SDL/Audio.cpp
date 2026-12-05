@@ -154,6 +154,18 @@ void SetAudioType(Game::AudioTypes type)
     AudioType = type;
 }
 
+// The master volume of the game's platform (MasterVolumeModel1/2/3, 0-400 %), over the whole mix: the sound boards'
+// SoundVolume and MusicVolume stop at 200 %, and a stereo output averages the front and rear channels (half the level
+// of a game that plays on two of them), so the games could not reach a front-end's level. Past full scale, the mix clips
+static const char *s_masterVolumeKey = "MasterVolumeModel3";
+static float s_masterGain = 1.0f;
+
+void SetAudioPlatform(Game::Platform platform)
+{
+    s_masterVolumeKey = platform == Game::PLATFORM_MODEL1 ? "MasterVolumeModel1" :
+                        platform == Game::PLATFORM_MODEL2 ? "MasterVolumeModel2" : "MasterVolumeModel3";
+}
+
 static INT16 MixINT16(float x, float y)
 {
     INT32 sum = (INT32)((x + y)*0.5f); //!! dither
@@ -319,6 +331,11 @@ static void PlayCallback(void* data, Uint8* stream, int len)
 static void MixChannels(unsigned numSamples, const float* leftFrontBuffer, const float* rightFrontBuffer, const float* leftRearBuffer, const float* rightRearBuffer, void* dest, bool flipStereo)
 {
     INT16* p = (INT16*)dest;
+    // The balance and the platform's master volume
+    const float balanceFactorFrontLeft  = ::balanceFactorFrontLeft * s_masterGain;
+    const float balanceFactorFrontRight = ::balanceFactorFrontRight * s_masterGain;
+    const float balanceFactorRearLeft   = ::balanceFactorRearLeft * s_masterGain;
+    const float balanceFactorRearRight  = ::balanceFactorRearRight * s_masterGain;
 
     if (nbHostAudioChannels == 1) {
         for (unsigned i = 0; i < numSamples; i++) {
@@ -651,7 +668,9 @@ bool OutputAudio(unsigned numSamples, const float* leftFrontBuffer, const float*
         resamplePrev[3] = rightRearBuffer[numSamples - 1];
     }
 
-    // Mix together left and right channels into single chunk of data
+    // Mix together left and right channels into single chunk of data, at the platform's master volume
+    const Util::Config::Node *masterVolume = s_config ? s_config->TryGet(s_masterVolumeKey) : nullptr;
+    s_masterGain = (float)std::clamp(masterVolume ? masterVolume->ValueAsDefault<int>(100) : 100, 0, 400) * 0.01f;
     INT16 mixBuffer[NUM_CHANNELS_M3 * MAX_OUTPUT_SAMPLES];
     MixChannels(numSamples, leftFrontBuffer, rightFrontBuffer, leftRearBuffer, rightRearBuffer, mixBuffer, flipStereo);
 
