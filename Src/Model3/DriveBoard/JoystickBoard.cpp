@@ -233,8 +233,10 @@ void CJoyBoard::Reset(void)
   }
   m_simulated = m_joySim != nullptr;
 
-  if (!m_config["ForceFeedback"].ValueAsDefault<bool>(false))
-    Disable();
+  // The joystick board stays attached without force feedback, only the forces
+  // aren't sent to the controller: Star Wars Trilogy waits at boot (WAIT SETUP
+  // THIS FEEDBACK LEVER.) until the board answers, and a disabled one reads FF
+  m_forceFeedback = m_config["ForceFeedback"].ValueAsDefault<bool>(false);
 
   // Stop any effects that may still be playing
   if (!IsDisabled())
@@ -565,8 +567,11 @@ void CJoyBoard::SendStopAll(void)
   ForceFeedbackCmd ffCmd{};
   ffCmd.id = FFStop;
 
-  m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
-  m_inputs->analogJoyY->SendForceFeedbackCmd(ffCmd);
+  if (m_forceFeedback)
+  {
+    m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
+    m_inputs->analogJoyY->SendForceFeedbackCmd(ffCmd);
+  }
 
   m_lastConstForce[0] = 0;
   m_lastConstForce[1] = 0;
@@ -603,10 +608,8 @@ void CJoyBoard::SendConstantForce(int axisNum, INT8 val)
   ffCmd.id = FFConstantForce;
   ffCmd.force = (float)val / (val >= 0 ? 127.0f : 128.0f);
 
-  if (axisNum == 0)
-    m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
-  else
-    m_inputs->analogJoyY->SendForceFeedbackCmd(ffCmd);
+  if (m_forceFeedback)   // without, the board still answers (Star Wars Trilogy waits for it at boot)
+    (axisNum == 0 ? m_inputs->analogJoyX : m_inputs->analogJoyY)->SendForceFeedbackCmd(ffCmd);
 
   m_lastConstForce[axisNum] = val;
 }
@@ -626,8 +629,11 @@ void CJoyBoard::SendSelfCenter(UINT8 val)
   ffCmd.id = FFSelfCenter;
   ffCmd.force = (float)val / 255.0f;
 
-  m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
-  m_inputs->analogJoyY->SendForceFeedbackCmd(ffCmd);
+  if (m_forceFeedback)
+  {
+    m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
+    m_inputs->analogJoyY->SendForceFeedbackCmd(ffCmd);
+  }
 
   m_lastSelfCenter = val;
 }
@@ -647,7 +653,8 @@ void CJoyBoard::SendFriction(UINT8 val)
   ForceFeedbackCmd ffCmd;
   ffCmd.id = FFFriction;
   ffCmd.force = (float)val / 255.0f;
-  m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
+  if (m_forceFeedback)
+    m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
 
   m_lastFriction = val;
 }
@@ -667,10 +674,8 @@ void CJoyBoard::SendVibrate(int axisNum, UINT8 val)
   ffCmd.id = FFVibrate;
   ffCmd.force = (float)val / 255.0f;
 
-  if (axisNum == 0)
-    m_inputs->analogJoyX->SendForceFeedbackCmd(ffCmd);
-  else
-    m_inputs->analogJoyY->SendForceFeedbackCmd(ffCmd);
+  if (m_forceFeedback)   // without, the board still answers (Star Wars Trilogy waits for it at boot)
+    (axisNum == 0 ? m_inputs->analogJoyX : m_inputs->analogJoyY)->SendForceFeedbackCmd(ffCmd);
 
   m_lastVibrate[axisNum] = val;
 }

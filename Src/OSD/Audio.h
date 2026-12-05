@@ -42,7 +42,8 @@ extern void SetAudioType(Game::AudioTypes type);
 /*
  * SetAudioPlatform(platform)
  *
- * The game's platform, whose master volume (MasterVolumeModel1, 2 or 3, in %,
+ * The game's platform, whose master volume (MasterVolumeModel1, 2 or 3, or
+ * MasterVolumeSystem32, in %,
  * read at each frame) scales the final mix, after SoundVolume and MusicVolume.
  */
 extern void SetAudioPlatform(Game::Platform platform);

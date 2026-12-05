@@ -201,7 +201,6 @@ below:
 |  lostwsgp  | The Lost World Aracde (Location Test)   |                       |
 +------------+-----------------------------------------+-----------------------+
 | magtruck   | Magical Truck Adventure (Japan)         |                       |
-|  mgtrkbad  | Magical Truck Adventure (bit rot dump)  |                       |
 +------------+-----------------------------------------+-----------------------+
 | oceanhun   | The Ocean Hunter (Japan, Revision A)    |                       |
 |  oceanhuna | The Ocean Hunter (Japan)                |                       |
@@ -1000,6 +999,12 @@ CRCs).  The emulator's own patch (the ForestCourse setting) does part of this in
 Supermodel only, and does nothing with the ROM patch on.
 
 
+Sega Water Ski
+--------------
+
+To change the region, enter the Test mode and press Up, Up, Down, Down, Service, Test.
+
+
 Ski Champ
 ---------
 
@@ -1496,6 +1501,16 @@ not.  All options are case sensitive.
                     parts curved onto the edges, the middle shown undistorted
                     and the curvature radius.  Same as the CropPosition,
                     CropBarrel, BarrelCenter and BarrelRadius settings.
+
+    ----------------
+
+    Option:         -output-dat=<file>
+
+    Description:    Writes a DAT file of all supported ROM sets and quits.
+                    ROM auditing tools such as ClrMamePro and RomVault use the
+                    DAT file to check ROM sets and to rebuild them as merged,
+                    split, or non-merged sets.  The file is in the Logiqx XML
+                    format.
 
     ----------------
 
@@ -2103,11 +2118,13 @@ All settings are case sensitive.
     Name:           MasterVolumeModel1
                     MasterVolumeModel2
                     MasterVolumeModel3
+                    MasterVolumeSystem32
 
     Argument:       Integer, 0 to 400 (percent; 100 by default).
 
-    Description:    The volume of the whole mix of the Model 1, Model 2 or
-                    Model 3 games (the platform of the game running), after
+    Description:    The volume of the whole mix of the Model 1, Model 2,
+                    Model 3 or System 32 games (the platform of the game
+                    running; Model 3's for the PRO-1000), after
                     SoundVolume and MusicVolume.  Those stop at 200 %, and a
                     stereo output averages the game's front and rear channels
                     (half the level of a game that plays on two of them): this

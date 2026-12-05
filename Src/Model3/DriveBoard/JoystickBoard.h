@@ -199,6 +199,7 @@ private:
   double m_joyNmiAcc = 0;
   double m_joyNextNmi = 0;
   UINT8 m_simLastReply = 0;
+  bool  m_forceFeedback = false;  // ForceFeedback: the forces are sent to the controller (the board answers either way)
 
   UINT8 SimulateRead(void);
 

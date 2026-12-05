@@ -39,6 +39,7 @@ private:
     typedef std::shared_ptr<File> ptr_t;
     std::string filename;
     uint32_t offset = 0;
+    uint32_t size = 0;
     uint32_t crc32 = 0;
     bool has_crc32 = false;
     std::string choice;   // one of the region's alternative files (choice="title"): only the chosen one loads
@@ -114,6 +115,7 @@ private:
   static bool MissingAttrib(const GameLoader &loader, const Util::Config::Node &node, const std::string &attribute);
   bool LoadGamesFromXML(const Util::Config::Node &xml);
   bool MergeChildrenWithParents();
+  bool CheckFileNamesInFamilies() const;
   void LogROMDefinition(const std::string &game_name, const RegionsByName_t &regions_by_name) const;
   bool ParseXML(const Util::Config::Node &xml);
   bool LoadDefinitionXML(const std::string &filename);
@@ -134,8 +136,26 @@ private:
   mutable std::shared_ptr<RomPatches::Patcher> m_rom_patcher;
   // A game's setting (see SetGameSetting)
   std::function<std::string(const std::string &game, const std::string &key)> m_game_setting;
+  bool m_xml_error = false;
 
 public:
+  // A file in a ROM set, for tools such as ROM auditors (DAT files)
+  struct ROMSetFile
+  {
+    std::string name;
+    uint32_t size = 0;
+    uint32_t crc32 = 0;
+    bool has_crc32 = false;
+  };
+
+  // A ROM set with all of its files. A clone's files include the files that it
+  // uses from its parent.
+  struct ROMSetFiles
+  {
+    const Game *game = nullptr;
+    std::vector<ROMSetFile> files;
+  };
+
   GameLoader(const std::string &xml_file);
   // requested_game: the game to load when the zip file holds several (a MAME
   // merged ROM set: the parent and its clones); empty to let the loader choose
@@ -163,6 +183,15 @@ public:
   const std::map<std::string, Game> &GetGames() const
   {
     return m_game_info_by_game;
+  }
+
+  // Returns the ROM sets in the order of the XML file
+  std::vector<ROMSetFiles> GetROMSetFiles() const;
+
+  // True if the XML file could not be loaded or has errors
+  bool HasXMLErrors() const
+  {
+    return m_xml_error;
   }
 };
 

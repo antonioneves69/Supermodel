@@ -88,6 +88,7 @@
 #include "OSD/FileSystemPath.h"
 #include "RomPatches.h"
 #include "GameLoader.h"
+#include "DATFile.h"
 #include "SDLInputSystem.h"
 #include "SDLIncludes.h"
 #include "Debugger/SupermodelDebugger.h"
@@ -102,7 +103,9 @@
 #include "Graphics/Pro1000Render2D.h"
 #include "Model1/Model1.h"
 #include "Model2/Model2.h"
+#include "System32/System32.h"
 #include "Graphics/Model1Render.h"
+#include "Graphics/System32Render.h"
 #include "Graphics/IRender2D.h"
 #include "OSD/Audio.h"
 #include "OSD/ConsoleInput.h"
@@ -1152,6 +1155,8 @@ static IRender2D *CreateRender2D(IEmulator *Emu)
     return new CPro1000Render2D();
   if (dynamic_cast<CModel1 *>(Emu) || dynamic_cast<CModel2 *>(Emu))
     return new CModel1Render();
+  if (dynamic_cast<CSystem32 *>(Emu))
+    return new CSystem32Render();
   return new CRender2D(s_runtime_config);
 }
 
@@ -1254,7 +1259,7 @@ static Result InitRenderers(IEmulator *Emu, SuperAA *superAA, IRender2D *&Render
   Render2D = CreateRender2D(Emu);
   if (Result::OKAY != Render2D->Init(s_targetXOffset * aaValue, s_targetYOffset * aaValue, s_targetXRes * aaValue, s_targetYRes * aaValue, s_targetTotalXRes * aaValue, s_targetTotalYRes * aaValue, superAA->GetTargetID(), upscaleMode))
     return Result::FAIL;
-  if (Result::OKAY != Render3D->Init(s_targetXOffset * aaValue, s_targetYOffset * aaValue, s_targetXRes * aaValue, s_targetYRes * aaValue, s_targetTotalXRes * aaValue, s_targetTotalYRes * aaValue, superAA->GetTargetID()))
+  if (Render3D && Result::OKAY != Render3D->Init(s_targetXOffset * aaValue, s_targetYOffset * aaValue, s_targetXRes * aaValue, s_targetYRes * aaValue, s_targetTotalXRes * aaValue, s_targetTotalYRes * aaValue, superAA->GetTargetID()))
     return Result::FAIL;
 
   Emu->AttachRenderers(Render2D, Render3D, superAA);
@@ -1529,7 +1534,7 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
   values.push_back(number("PanelSpring"));
   // The Sound, Emulation and network pages'
   auto text = [](const char *key) { return std::make_pair(std::string(key), s_runtime_config[key].ValueAs<std::string>()); };
-  for (const char *key : { "SoundVolume", "MusicVolume", "MasterVolumeModel1", "MasterVolumeModel2", "MasterVolumeModel3",
+  for (const char *key : { "SoundVolume", "MusicVolume", "MasterVolumeModel1", "MasterVolumeModel2", "MasterVolumeModel3", "MasterVolumeSystem32",
                            "NbSoundChannels", "PowerPCFrequency", "Transparency", "PortIn", "PortOut" })
     values.push_back(number(key));
   for (const char *key : { "FlipStereo", "EmulateSound", "EmulateDSB", "New3DEngine", "QuadRendering", "HighLevelGeometrizer",
@@ -1632,6 +1637,24 @@ static bool UseCommonSettings(void)
   return true;
 }
 
+// The Real3D renderer, for the emulators that have a Real3D (Model 3,
+// Pro-1000). The others (Model 1, Model 2, System 32) get none.
+static IRender3D *CreateRender3D(IEmulator *Emu)
+{
+  bool real3D = dynamic_cast<CModel3 *>(Emu) || dynamic_cast<CPro1000 *>(Emu);
+#ifdef DEBUG
+  real3D |= dynamic_cast<CModel3GraphicsState *>(Emu) != nullptr;
+#endif
+  if (!real3D)
+    return nullptr;
+#ifndef SUPERMODEL_OSX
+  if (!s_runtime_config["New3DEngine"].ValueAs<bool>())
+    return new Legacy3D::CLegacy3D(s_runtime_config);
+#endif
+  // (Legacy renderer is not supported on Mac, always use new engine)
+  return new New3D::CNew3D(s_runtime_config, Emu->GetGame().name);
+}
+
 #ifdef SUPERMODEL_DEBUGGER
 int Supermodel(const Game &game, ROMSet *rom_set, IEmulator *Emu, CInputs *Inputs, COutputs *Outputs, std::shared_ptr<Debugger::CDebugger> Debugger)
 {
@@ -1731,12 +1754,7 @@ int Supermodel(const Game &game, ROMSet *rom_set, IEmulator *Emu, CInputs *Input
   // there, the last polygon drawn won (cars inside out, a livery under the hood it lies on)
   SuperAA* superAA = new SuperAA(aaValue, CRTcolors, Agent::Enabled(), !s_runtime_config["New3DEngine"].ValueAs<bool>());
   IRender2D *Render2D = nullptr;
-#ifndef SUPERMODEL_OSX
-  IRender3D *Render3D = s_runtime_config["New3DEngine"].ValueAs<bool>() ? ((IRender3D *) new New3D::CNew3D(s_runtime_config, Emu->GetGame().name)) : ((IRender3D *) new Legacy3D::CLegacy3D(s_runtime_config));
-#else
-  // Legacy renderer is not supported on Mac, always use new engine
-  IRender3D *Render3D = (IRender3D *) new New3D::CNew3D(s_runtime_config, Emu->GetGame().name);
-#endif
+  IRender3D *Render3D = CreateRender3D(Emu);   // none for Model 1, Model 2 and System 32 (upstream's CreateRender3D)
 
   UpscaleMode upscaleMode = (UpscaleMode)s_runtime_config["UpscaleMode"].ValueAs<int>();
   bool pausedBeforeMenu = false;
@@ -2556,6 +2574,7 @@ Util::Config::Node DefaultConfig()
   config.Set("MasterVolumeModel1", 100, "Sound", 0, 400);
   config.Set("MasterVolumeModel2", 100, "Sound", 0, 400);
   config.Set("MasterVolumeModel3", 100, "Sound", 0, 400);
+  config.Set("MasterVolumeSystem32", 100, "Sound", 0, 400);
   // CDriveBoard
   config.Set("ForceFeedback", false, "ForceFeedback");
   // The drive board's program run by its Z80 (emulated), or its logic (simulated: EPR-18261 so far)
@@ -2930,6 +2949,7 @@ static void Help(void)
   puts("  -print-games            List supported games and quit");
   puts("  -game=<name>            Game to load from a ROM set holding several (a MAME");
   puts("                          merged set: the parent and its clones)");
+  puts("  -output-dat=<file>      Write a DAT file for ROM auditing tools and quit");
   printf("  -game-xml-file=<file>   ROM set definition file [Default: %s]\n", s_gameXMLFilePath.c_str());
   printf("  -log-output=<outputs>   Log output destination(s) [Default: %s]\n", s_logFilePath.c_str());
   puts("  -log-level=<level>      Logging threshold [Default: info]");
@@ -3176,6 +3196,7 @@ struct ParsedCommandLine
   bool error = false;
   bool print_help = false;
   bool print_games = false;
+  std::string output_dat;
   bool print_gl_info = false;
   bool config_inputs = false;
   bool print_inputs = false;
@@ -3356,6 +3377,13 @@ static ParsedCommandLine ParseCommandLine(int argc, char **argv)
       else if (arg == "-game")
       {
         ErrorLog("'-game' requires the name of a game (e.g., '-game=dayto2pe').");
+        cmd_line.error = true;
+      }
+      else if (arg.find("-output-dat=") == 0)
+        cmd_line.output_dat = arg.substr(arg.find('=') + 1);
+      else if (arg == "-output-dat")
+      {
+        ErrorLog("'-output-dat' requires a file name.");
         cmd_line.error = true;
       }
       else if (arg == "-res" || arg.find("-res=") == 0)
@@ -3629,8 +3657,9 @@ int main(int argc, char **argv)
   s_gfxStatePath.assign(cmd_line.gfx_state);
 #endif
   bool print_games = cmd_line.print_games;
+  bool output_dat = !cmd_line.output_dat.empty();
   bool rom_specified = !cmd_line.rom_files.empty();
-  if (!rom_specified && !print_games && !cmd_line.config_inputs && !cmd_line.print_inputs)
+  if (!rom_specified && !print_games && !output_dat && !cmd_line.config_inputs && !cmd_line.print_inputs)
   {
     ErrorLog("No ROM file specified.");
     return 0;
@@ -3649,13 +3678,20 @@ int main(int argc, char **argv)
     s_settingsReadFrom = SettingsFileToRead();
     Util::Config::MergeINISections(&fileConfigWithDefaults, DefaultConfig(), fileConfig); // apply .ini file's global section over defaults
     Util::Config::MergeINISections(&config3, fileConfigWithDefaults, cmd_line.config);    // apply command line overrides
-    if (rom_specified || print_games)
+    if (rom_specified || print_games || output_dat)
     {
       std::string xml_file = config3["GameXMLFile"].ValueAs<std::string>();
       GameLoader loader(xml_file);
       if (print_games)
       {
         PrintGameList(xml_file, loader.GetGames());
+        return 0;
+      }
+      if (output_dat)
+      {
+        if (WriteDATFile(cmd_line.output_dat, loader))
+          return 1;
+        printf("Wrote %s.\n", cmd_line.output_dat.c_str());
         return 0;
       }
       // The game's ROM patches turned on (Assets/Patches/<ROM set>, Patch_<patch> = true), applied as its ROMs load
@@ -3896,9 +3932,11 @@ int main(int argc, char **argv)
   if (game.platform == Game::PLATFORM_PRO1000)
     Emu = new CPro1000(s_runtime_config, consoleInput ? consoleInput->CreateInput() : nullptr, netServer);
   else if (game.platform == Game::PLATFORM_MODEL1)
-    Emu = new CModel1(s_runtime_config, Inputs, emuOutputs);
+    Emu = new CModel1(s_runtime_config, Inputs, emuOutputs, netServer);
   else if (game.platform == Game::PLATFORM_MODEL2)
     Emu = new CModel2(s_runtime_config, Inputs, emuOutputs, netServer);
+  else if (game.platform == Game::PLATFORM_SYSTEM32)
+    Emu = new CSystem32(s_runtime_config, Inputs, emuOutputs, netServer);
   else
     Emu = new CModel3(s_runtime_config, Inputs, emuOutputs, netServer);
 
