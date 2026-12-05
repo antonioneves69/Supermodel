@@ -443,7 +443,7 @@
       </region>
       <!-- EPR-15111, the drive board's program: in no MAME set (BackForceFeeder's docs have it) -->
       <region name="driveboard_program" stride="1" chunk_size="1" required="false">
-        <file offset="0" name="epr-15111.12.bin" crc32="0x45C02763" />
+        <file offset="0" name="epr-15111.12.bin" crc32="0x45C02763" size="0x10000" />
       </region>
     </roms>
   </game>
