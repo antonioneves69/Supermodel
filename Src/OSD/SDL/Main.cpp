@@ -1535,7 +1535,8 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
   values.push_back(boolean("FFBEnhanced"));
   values.push_back(boolean("FFBEnhancedPlus"));
   for (const char *key : { "FFBEnhancedSelfAligning", "FFBEnhancedRoad", "FFBEnhancedImpacts", "FFBEnhancedDamper",
-                           "FFBEnhancedCentring", "FFBEnhancedContactDelay" })
+                           "FFBEnhancedCentring", "FFBEnhancedContactDelay", "FFBEnhancedPlusSlope", "FFBEnhancedPlusLoad",
+                           "FFBEnhancedPlusKicks" })
     values.push_back(number(key));
   // The Sound, Emulation and network pages'
   auto text = [](const char *key) { return std::make_pair(std::string(key), s_runtime_config[key].ValueAs<std::string>()); };
@@ -2596,6 +2597,9 @@ Util::Config::Node DefaultConfig()
   // damper meanwhile, the low speed centring, and the frames a car-to-car hit waits to fall with the picture
   config.Set("FFBEnhanced", true, "ForceFeedback");
   config.Set("FFBEnhancedPlus", false, "ForceFeedback");
+  config.Set("FFBEnhancedPlusSlope", 50u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBEnhancedPlusLoad", 50u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBEnhancedPlusKicks", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedSelfAligning", 70u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedRoad", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedImpacts", 70u, "ForceFeedback", 0u, 100u);

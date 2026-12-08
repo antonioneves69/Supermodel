@@ -1927,7 +1927,12 @@ namespace GameMenu
     SettingCheck(config, "FFBEnhancedPlus", "ENHANCED PLUS", false);
     Wrapped("ENHANCED and, from each wheel's suspension and the ground under it: the pull of a side slope, the "
             "steering heavier into a dip and lighter over a crest, and a bump under one front wheel kicking the "
-            "wheel to its side. Off: ENHANCED as it is.");
+            "wheel to its side, and on a landing, the first wheels down. Off: ENHANCED as it is.");
+    ImGui::BeginDisabled(!config["FFBEnhancedPlus"].ValueAsDefault<bool>(false));
+    SettingSlider(config, "FFBEnhancedPlusSlope", "PLUS: side slope", 50, 0, 100, "%d %%");
+    SettingSlider(config, "FFBEnhancedPlusLoad", "PLUS: load", 50, 0, 100, "%d %%");
+    SettingSlider(config, "FFBEnhancedPlusKicks", "PLUS: kicks", 50, 0, 100, "%d %%");
+    ImGui::EndDisabled();
     SettingSlider(config, "FFBEnhancedSelfAligning", "Self aligning", 70, 0, 100, "%d %%");
     SettingSlider(config, "FFBEnhancedRoad", "Road feel", 50, 0, 100, "%d %%");
     SettingSlider(config, "FFBEnhancedImpacts", "Impacts", 70, 0, 100, "%d %%");

@@ -226,7 +226,7 @@ FfbOut FfbModel::step(const FfbCar& car, const FfbTuning& t) {
             // ENHANCED PLUS: the front's load, its suspension against its last second's: heavier into
             // a dip or a compression, lighter over a crest (1.7 cm a typical change in a Desert run, 3.7
             // a strong one: 14 and 30 %)
-            const float front_load = std::clamp(1.0f + 8.0f * (susp_front - susp_avg_), 0.65f, 1.45f);
+            const float front_load = std::clamp(1.0f + 16.0f * t.plus_load * (susp_front - susp_avg_), 0.65f, 1.45f);
             susp_avg_ += (susp_front - susp_avg_) / 60.0f;
             parts.front_load = front_load;
             sat_force = sat_ * front_load;
@@ -284,13 +284,23 @@ FfbOut FfbModel::step(const FfbCar& car, const FfbTuning& t) {
         float slope = axles ? across / float(axles) / 1.5f : camber_ / 1.8f;
         if (slope * parts.lat_g > 0) slope -= 0.5f * sgn(slope) * std::min(std::fabs(slope), std::fabs(parts.lat_g));
         camber_ += 0.15f * (std::clamp(slope * 1.8f, -0.3f, 0.3f) - camber_);
-        parts.camber = camber_ * pace * load_ * road;
+        parts.camber = camber_ * pace * load_ * 2.0f * t.plus_slope;
         force += parts.camber;
         // A bump under one front wheel: its suspension compressing faster than the other's kicks the
         // wheel to its side (7 mm a frame more typical, 13 strong: 0.11 and 0.2)
         const float dl = car.susp[0] - susp_[0], dr = car.susp[1] - susp_[1];
-        parts.kick = std::clamp(-15.0f * (dl - dr), -0.35f, 0.35f) * std::min(1.0f, 0.3f + speed / 15.0f) * road * load_;
+        parts.kick = std::clamp(-15.0f * (dl - dr), -0.35f, 0.35f) * std::min(1.0f, 0.3f + speed / 15.0f) * 2.0f * t.plus_kicks * load_;
         force += parts.kick;
+        // A landing (the frames of ENHANCED's thump): the wheels come down one after the other, their
+        // suspension compressing again over a few frames (measured on Desert's and Mountain's jumps: a
+        // left front first, 1-2 cm a frame ahead of the right; a rear first). A front wheel down first kicks
+        // the wheel to its side; the fronts down ahead of the rears (nose first) make the thump harder
+        if (landed_ >= 0 && landed_ <= 8) {
+            const float drear = (car.susp[2] - susp_[2]) + (car.susp[3] - susp_[3]);
+            nose_ = std::max(nose_, std::clamp(((dl + dr) - drear) / 0.02f, 0.0f, 1.0f));
+            parts.land = (std::clamp(-20.0f * (dl - dr), -0.4f, 0.4f) + nose_ * thump_ * ((landed_ / 3) & 1 ? -1.0f : 1.0f)) * t.impacts;
+            force += parts.land;
+        } else nose_ = 0;
         for (int w = 0; w < 4; w++) susp_[w] = car.susp[w];
     }
 
@@ -672,7 +682,7 @@ bool CSrally2Ffb::Frame(IBus &bus, const FfbTuning &t, unsigned steer, unsigned 
                p.bump, p.wheels, p.impact, p.dv6, p.slow, p.hit, p.lock, p.spin, c.ground, c.in_air ? " AIR" : "", c.wall_sound ? " WALL" : "",
                out.force, out.shake);
         if (t.plus)
-          printf("[ffb+] %llu plus: camber %+.2f kick %+.2f front load %.2f\n", frame_no, p.camber, p.kick, p.front_load);
+          printf("[ffb+] %llu plus: camber %+.2f kick %+.2f front load %.2f land %+.2f\n", frame_no, p.camber, p.kick, p.front_load, p.land);
         fflush(stdout);
     }
     return true;

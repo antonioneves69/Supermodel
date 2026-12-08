@@ -2260,9 +2260,14 @@ All settings are case sensitive.
                     game's RAM: the pull of a side slope (the wheel drifts
                     to the low side), the steering heavier into a dip or a
                     compression and lighter over a crest, and a bump under
-                    one front wheel kicking the wheel to its side.  They go
-                    with Road feel (the slope and the kicks) and Self
-                    aligning (the load).  false: ENHANCED as it is.  The
+                    one front wheel kicking the wheel to its side.  On a
+                    landing, a front wheel down first kicks the wheel to its
+                    side, and a nose-first landing thumps harder (with
+                    Impacts).  false: ENHANCED as it is.  Strengths:
+                    FFBEnhancedPlusSlope, FFBEnhancedPlusLoad and
+                    FFBEnhancedPlusKicks, percent, 50 by default (the side
+                    slope, the load, the kicks under one wheel); "PLUS:"
+                    sliders in the menu.  The
                     game simulates no drivetrain (its four wheel speeds are
                     one) and moves no weight under braking, so there is
                     nothing of either.  Applied at once.
