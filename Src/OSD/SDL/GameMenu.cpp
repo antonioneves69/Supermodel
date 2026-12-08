@@ -1924,6 +1924,10 @@ namespace GameMenu
             "self-aligning torque, the surfaces and bumps, hits on walls and cars, landings. Off: the drive board's "
             "own force, as the game sends it. Outside the races, the drive board's always.");
     ImGui::BeginDisabled(!config["FFBEnhanced"].ValueAsDefault<bool>(true));
+    SettingCheck(config, "FFBEnhancedPlus", "ENHANCED PLUS", false);
+    Wrapped("ENHANCED and, from each wheel's suspension and the ground under it: the pull of a side slope, the "
+            "steering heavier into a dip and lighter over a crest, and a bump under one front wheel kicking the "
+            "wheel to its side. Off: ENHANCED as it is.");
     SettingSlider(config, "FFBEnhancedSelfAligning", "Self aligning", 70, 0, 100, "%d %%");
     SettingSlider(config, "FFBEnhancedRoad", "Road feel", 50, 0, 100, "%d %%");
     SettingSlider(config, "FFBEnhancedImpacts", "Impacts", 70, 0, 100, "%d %%");

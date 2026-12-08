@@ -1533,6 +1533,7 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
   values.push_back(boolean("SimulateDriveBoard"));
   values.push_back(number("PanelSpring"));
   values.push_back(boolean("FFBEnhanced"));
+  values.push_back(boolean("FFBEnhancedPlus"));
   for (const char *key : { "FFBEnhancedSelfAligning", "FFBEnhancedRoad", "FFBEnhancedImpacts", "FFBEnhancedDamper",
                            "FFBEnhancedCentring", "FFBEnhancedContactDelay" })
     values.push_back(number(key));
@@ -2594,6 +2595,7 @@ Util::Config::Node DefaultConfig()
   // race, the wheel's force worked out from the car instead of the drive board's; its strengths in %, the wheel's
   // damper meanwhile, the low speed centring, and the frames a car-to-car hit waits to fall with the picture
   config.Set("FFBEnhanced", true, "ForceFeedback");
+  config.Set("FFBEnhancedPlus", false, "ForceFeedback");
   config.Set("FFBEnhancedSelfAligning", 70u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedRoad", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedImpacts", 70u, "ForceFeedback", 0u, 100u);
@@ -3317,6 +3319,8 @@ static ParsedCommandLine ParseCommandLine(int argc, char **argv)
     { "-emulate-driveboard",  { "SimulateDriveBoard", false } },
     { "-ffb-enhanced",        { "FFBEnhanced",      true } },
     { "-no-ffb-enhanced",     { "FFBEnhanced",      false } },
+    { "-ffb-enhanced-plus",   { "FFBEnhancedPlus",  true } },
+    { "-no-ffb-enhanced-plus", { "FFBEnhancedPlus", false } },
 #ifdef SUPERMODEL_WIN32
     { "-background-input",    { "BackgroundInput",  true } },
     { "-no-background-input", { "BackgroundInput",  false } },

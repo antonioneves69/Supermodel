@@ -2249,6 +2249,26 @@ All settings are case sensitive.
 
     ----------------
 
+    Name:           FFBEnhancedPlus
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-enhanced-plus, -no-ffb-enhanced-plus.
+
+    Description:    Sega Rally 2 only, with FFBEnhanced on: ENHANCED PLUS,
+                    ENHANCED and its per-wheel parts, from each wheel's
+                    suspension and the ground's height under it in the
+                    game's RAM: the pull of a side slope (the wheel drifts
+                    to the low side), the steering heavier into a dip or a
+                    compression and lighter over a crest, and a bump under
+                    one front wheel kicking the wheel to its side.  They go
+                    with Road feel (the slope and the kicks) and Self
+                    aligning (the load).  false: ENHANCED as it is.  The
+                    game simulates no drivetrain (its four wheel speeds are
+                    one) and moves no weight under braking, so there is
+                    nothing of either.  Applied at once.
+
+    ----------------
+
     Name:           FFBEnhancedSelfAligning, FFBEnhancedRoad,
                     FFBEnhancedImpacts, FFBEnhancedDamper,
                     FFBEnhancedCentring, FFBEnhancedContactDelay

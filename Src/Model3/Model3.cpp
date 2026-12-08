@@ -2415,6 +2415,7 @@ void CModel3::RunEnhancedFfbFrame(void)
     t.impacts = percent("FFBEnhancedImpacts", 70);
     t.centre = percent("FFBEnhancedCentring", 25);
     t.contact_delay = int(std::min(m_config["FFBEnhancedContactDelay"].ValueAsDefault<unsigned>(4), 15u));
+    t.plus = m_config["FFBEnhancedPlus"].ValueAsDefault<bool>(false);   // ENHANCED PLUS: its per-wheel parts too
     unsigned gas = Inputs->accelerator ? std::min<unsigned>(Inputs->accelerator->value, 255) : 0;
     unsigned brake = Inputs->brake ? std::min<unsigned>(Inputs->brake->value, 255) : 0;
     on = m_sr2Ffb->Frame(*this, t, std::min<unsigned>(Inputs->steering->value, 255), gas, brake, out);
