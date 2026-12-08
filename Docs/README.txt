@@ -2240,7 +2240,9 @@ All settings are case sensitive.
                     the surfaces (gravel and sand rougher than asphalt, snow
                     and ice lighter), bumps, the front wheels locking or
                     spinning, hits on walls and the scenery (when the game
-                    plays its collision sound) and on other cars, landings,
+                    plays its collision sound, or pushes the car off a wall:
+                    scrapes, taps and the tail clipping a wall included) and
+                    on other cars, landings,
                     a low speed centring, and the wheel's own damper.  The
                     drive board still runs; its effects are played again when
                     the race is over, and outside the races.  false: the
