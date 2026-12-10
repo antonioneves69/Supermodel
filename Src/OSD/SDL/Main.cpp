@@ -1541,7 +1541,7 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
   values.push_back(boolean("FFBSrallyc"));
   for (const char *key : { "FFBSrallycLanding", "FFBSrallycWallHit", "FFBSrallycWallScrape", "FFBSrallycCarHit", "FFBSrallycCarRub",
                            "FFBSrallycCarShove", "FFBSrallycGearShift", "FFBSrallycStones", "FFBSrallycGravel", "FFBSrallycMud", "FFBSrallycGrass",
-                           "FFBSrallycJudder", "FFBSrallycAir" })
+                           "FFBSrallycJudder", "FFBSrallycAir", "FFBSrallycGameForce" })
     values.push_back(number(key));
   // The Sound, Emulation and network pages'
   auto text = [](const char *key) { return std::make_pair(std::string(key), s_runtime_config[key].ValueAs<std::string>()); };
@@ -2625,6 +2625,7 @@ Util::Config::Node DefaultConfig()
   config.Set("FFBSrallycAir", 25u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycCarShove", 40u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycWallScrape", 30u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBSrallycGameForce", 100u, "ForceFeedback", 0u, 200u);
   // The drive board's DIP switches, per game (the in-game menu's Force Feedback page): switches 1 to 8, '1' ON, '0' OFF;
   // empty, the board's own (CDriveBoard::DIPSetting)
   config.Set<std::string>("DriveBoardDIP1", "", "ForceFeedback", "", "");

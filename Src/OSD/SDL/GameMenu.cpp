@@ -1927,6 +1927,7 @@ namespace GameMenu
             "wall; a rub and a shove while a rival leans on you (the game's own contact push); stones and a gravel buzz on dirt (faster sliding), a drag in mud, a hum on grass, a judder on tarmac while sliding; a push at each "
             "gear change; a lighter wheel in the air. Off: the drive board's force as the game sends it.");
     ImGui::BeginDisabled(!config["FFBSrallyc"].ValueAsDefault<bool>(false));
+    SettingSlider(config, "FFBSrallycGameForce", "Game force (in a race)", 100, 0, 200, "%d %% of its own");
     SettingSlider(config, "FFBSrallycLanding", "Landings", 200, 0, 300, "%d %%");
     SettingSlider(config, "FFBSrallycWallHit", "Wall hits", 140, 0, 200, "%d %%");
     SettingSlider(config, "FFBSrallycWallScrape", "Wall scrape", 30, 0, 100, "%d %%");

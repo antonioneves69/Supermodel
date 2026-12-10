@@ -2330,7 +2330,8 @@ All settings are case sensitive.
                     over).  Worked out once a frame: the force's textures
                     are at most 30 Hz, the buzz and the hum (the wheel's
                     vibration effect, its limit per effect applying) are
-                    played by the wheel at their own frequencies.  false: the drive board's force alone.  Set
+                    played by the wheel at their own frequencies.  false: the
+                    drive board's force alone.  Set
                     in the settings menu's Force feedback page ("Sega Rally:
                     EXTRAS"); applied at once.
 
@@ -2340,20 +2341,28 @@ All settings are case sensitive.
                     FFBSrallycWallScrape, FFBSrallycCarHit, FFBSrallycCarRub,
                     FFBSrallycCarShove, FFBSrallycGearShift,
                     FFBSrallycStones, FFBSrallycGravel, FFBSrallycMud,
-                    FFBSrallycGrass,
-                    FFBSrallycJudder, FFBSrallycAir
+                    FFBSrallycGrass, FFBSrallycJudder, FFBSrallycAir,
+                    FFBSrallycGameForce
 
     Argument:       Integers, percent of the full force: 200, 140, 30, 160,
-                    12, 40, 70, 55, 50, 35, 40, 25 and 25 by default (landings,
-                    hits and gear shift up to 300 or 200, the rest 100).
+                    12, 40, 70, 55, 50, 35, 40, 25, 25 and 100 by default
+                    (landings, hits, gear shift and the game force up to 300
+                    or 200, the rest 100).
 
     Description:    FFBSrallyc's strengths, the PC mod's ffb_extras.ini values
                     (landing, wall_hit, car_hit, car_rub, gear_shift, the
                     surfaces' and air_weight); the wall scrape and the car
-                    shove and the gravel buzz are new.  SRALLYC_FFB_LOG=1
-                    (environment) prints the parts every frame of a race.  FFBSrallycAir: the board's force in the
-                    air, in percent of its own.  ForceFeedbackGain and the
-                    limits per effect apply after them.
+                    shove and the gravel buzz are new.  FFBSrallycAir: the
+                    board's force in the air, in percent of its own.
+                    FFBSrallycGameForce: the board's own force in a race, in
+                    percent (more makes up for the textures over it).  The
+                    mud's drag holds only against turning away from the
+                    centre, not the game's centring.
+                    ForceFeedbackGain and the limits per effect apply after
+                    them.  SRALLYC_FFB_LOG=1 (environment) prints the parts
+                    every frame of a race; SUPERMODEL_FFB_LOG=FILE (any Model
+                    2 drive board) writes each frame's force, and each
+                    command sent to the wheel, to FILE.
 
     ----------------
 

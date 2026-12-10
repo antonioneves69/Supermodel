@@ -2784,6 +2784,7 @@ void CModel2::RunSrallycFfbFrame(void)
   s.air = pct("FFBSrallycAir", 25, 100);
   s.carShove = pct("FFBSrallycCarShove", 40, 100);
   s.wallScrape = pct("FFBSrallycWallScrape", 30, 100);
+  s.gameForce = pct("FFBSrallycGameForce", 100, 200);
   int wheel = m_inputs && m_inputs->steering ? (int) m_inputs->steering->value : -1;
   CSrallycFfb::Output out = m_srallycFfb.Frame([this](uint32_t addr) { return ReadDword(addr, 0xFFFFFFFF); }, wheel,
                                                m_srallycBoard->BoardForce(), s);

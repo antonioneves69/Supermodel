@@ -32,7 +32,17 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <zlib.h>
+
+// SUPERMODEL_FFB_LOG=FILE (environment): each frame's force, and each command sent to the wheel, written to FILE
+static FILE *FfbLog(void)
+{
+  static FILE *log = getenv("SUPERMODEL_FFB_LOG") ? fopen(getenv("SUPERMODEL_FFB_LOG"), "w") : nullptr;
+  return log;
+}
+static unsigned long long s_ffbLogFrame = 0;
 
 CModel2DriveBoard::CModel2DriveBoard(const Util::Config::Node &config)
   : CDriveBoard(config)
@@ -344,6 +354,9 @@ void CModel2DriveBoard::SendFrameForces(void)
     if (extras > vibrate)
       vibrate = extras, hz = m_extrasHz;
   }
+  if (FILE *log = FfbLog())
+    fprintf(log, "frame %llu board %d swing %.2f extras %d -> force %d vibrate %d %.0fHz\n", ++s_ffbLogFrame,
+            (int) std::lround(m_boardForce * 127.0f), swing, (int) m_extrasOn, own, vibrate, hz), fflush(log);
   SendForce((INT8) own);
   SendVibrate((UINT8) vibrate, hz);
 }
@@ -424,7 +437,9 @@ void CModel2DriveBoard::SendForce(INT8 force)
   ForceFeedbackCmd ffCmd{};
   ffCmd.id = FFConstantForce;
   ffCmd.force = (float) force / (force >= 0 ? 127.0f : 128.0f);
-  m_inputs->steering->SendForceFeedbackCmd(ffCmd);
+  bool ok = m_inputs->steering->SendForceFeedbackCmd(ffCmd);
+  if (FILE *log = FfbLog())
+    fprintf(log, "  sent constant %.3f %s\n", ffCmd.force, ok ? "ok" : "NOT TAKEN"), fflush(log);
   m_lastForce = force;
 }
 
@@ -436,7 +451,9 @@ void CModel2DriveBoard::SendVibrate(UINT8 vibrate, float hz)
   ffCmd.id = FFVibrate;
   ffCmd.force = (float) vibrate / 255.0f;
   ffCmd.hz = hz;
-  m_inputs->steering->SendForceFeedbackCmd(ffCmd);
+  bool ok = m_inputs->steering->SendForceFeedbackCmd(ffCmd);
+  if (FILE *log = FfbLog())
+    fprintf(log, "  sent vibrate %.3f %.0fHz %s\n", ffCmd.force, hz, ok ? "ok" : "NOT TAKEN"), fflush(log);
   m_lastVibrate = vibrate;
   m_lastVibrateHz = hz;
 }

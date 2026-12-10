@@ -73,8 +73,10 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
   m_t = double(m_frame++) * FRAME_MS;
   const double t = m_t;
   const double game = -boardForce;   // the PC port's sign
-  // A race: the game's state 0x2020AC is 3 (0 the attract mode, 1-2 the menus, 9 after the game is over)
-  if (read32(GAME_STATE) != 3)
+  // A race: the game's state 0x2020AC is 3 in the first game since boot, 5 in the later ones (0 the attract mode, 1-2
+  // the menus, 9 and 12 after a game is over)
+  uint32_t state = read32(GAME_STATE);
+  if (state != 3 && state != 5)
   {
     m_sndLast = -1, m_gearLast = 0, m_wasAir = false, m_maxAir = 0, m_touching = false, m_airK = 1.0;
     m_hum = m_wob = m_jud = m_rub = m_shove = m_scrape = m_buzz = 0.0;
@@ -224,9 +226,9 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
     float slf = F(read32, SLIDE);
     double sl = (slf > 0 && slf < 5) ? std::min(slf / 0.2, 1.0) : 0.0;
     m_jud += (jud * sl * (0.5 + 0.5 * k) - m_jud) * 0.42;
-    // gravel: a buzz the wheel plays itself, 30 Hz rolling, up to 48 Hz and half as strong again in a full slide, its
+    // gravel: a buzz the wheel plays itself, none standing, 30 Hz rolling, up to 48 Hz and half as strong again in a full slide, its
     // strength and pitch shaken every frame so it grinds rather than hums
-    double buzz = gravel * (0.5 + 0.5 * k) * (1.0 + 0.5 * sl) * (0.7 + 0.3 * Random());
+    double buzz = gravel * k * (1.0 + 0.5 * sl) * (0.7 + 0.3 * Random());
     m_buzz += (buzz - m_buzz) * 0.5;
     m_buzzHz = 30.0 + 18.0 * sl + 8.0 * (Random() - 0.5);
     // grass: the PC mod's 23 and 37 Hz hum, the one or the other a few frames at a time
@@ -274,7 +276,7 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
 
   // The mix
   double v = 0.0;
-  out.gameScale = float(m_airK);
+  out.gameScale = float(m_airK * s.gameForce / 100.0);
   double dl = t - m_thudT0, sw = m_thudMs / 2;
   bool thud = dl >= 0 && dl < 3 * sw;
   if (thud)
@@ -302,7 +304,11 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
       v -= m_gritV * 0.7;
     if (m_wob > 0.001)
     {
+      // the drag only against turning away from the centre (the wheel's value away from 80): the game's centring
+      // brings the wheel back undamped
       double d = std::clamp(m_rimV / 20000.0, -1.0, 1.0);
+      if (wheel >= 0 && (wheel - 0x80) * d <= 0)
+        d = 0.0;
       v += d * m_wob * 0.9 + m_mudSq * m_wob * 0.5;
     }
   }

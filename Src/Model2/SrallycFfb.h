@@ -44,7 +44,7 @@
  *   gears      a push and back at each change (0x2142EC, the gear's ratio)
  *   air        the board's force lightened in the air
  *
- * Only in a race (0x2020AC = 3). Signs as the board's force: positive turns
+ * Only in a race (0x2020AC = 3, or 5 after the first game). Signs as the board's force: positive turns
  * the wheel right.
  */
 
@@ -60,7 +60,7 @@ public:
   struct Settings
   {
     int landing = 200, wallHit = 140, carHit = 160, carRub = 12, gear = 70;
-    int stones = 55, gravel = 50, mud = 35, grass = 40, judder = 25, air = 25, carShove = 40, wallScrape = 30;
+    int stones = 55, gravel = 50, mud = 35, grass = 40, judder = 25, air = 25, carShove = 40, wallScrape = 30, gameForce = 100;
   };
   struct Output
   {
