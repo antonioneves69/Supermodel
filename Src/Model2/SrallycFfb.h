@@ -36,8 +36,11 @@
  *              AE 21 01 a backup), away from the rival; while touching, a rub
  *              and the shove: the wheel pulled the way the rival pushes
  *   surfaces   from the surfaces under the wheels (0x214208, a bit each):
- *              stones on dirt, a drag and squelch in mud, a hum on grass, a
- *              judder on tarmac only while sliding (0x214254)
+ *              stones on dirt (knocks, and a gravel buzz the wheel plays,
+ *              faster and rougher sliding), a drag and squelch in mud, a hum
+ *              on grass, a judder on tarmac only while sliding (0x214254);
+ *              the buzz and the hum as the wheel's vibration, at their own
+ *              frequencies (not held to the frame rate)
  *   gears      a push and back at each change (0x2142EC, the gear's ratio)
  *   air        the board's force lightened in the air
  *
@@ -57,13 +60,14 @@ public:
   struct Settings
   {
     int landing = 200, wallHit = 140, carHit = 160, carRub = 12, gear = 70;
-    int stones = 55, mud = 35, grass = 40, judder = 25, air = 25, carShove = 40, wallScrape = 30;
+    int stones = 55, gravel = 50, mud = 35, grass = 40, judder = 25, air = 25, carShove = 40, wallScrape = 30;
   };
   struct Output
   {
     float add = 0.0f;       // added to the board's force (-1..1 its full force)
     float gameScale = 1.0f; // the board's own force times this (0 while a thud plays, light in the air)
-    float vibrate = 0.0f;   // the least vibration (0..1)
+    float vibrate = 0.0f;   // the textures' vibration (0..1), played by the wheel
+    float vibrateHz = 0.0f; // at this frequency
   };
 
   void Reset(void);
@@ -98,6 +102,7 @@ private:
   double m_spT = 0.0, m_speed = 0.0;
   // textures
   double m_hum = 0.0, m_wob = 0.0, m_jud = 0.0, m_mudSq = 0.0, m_mudSqTo = 0.0, m_mudSqT = 0.0;
+  double m_buzz = 0.0, m_buzzHz = 30.0, m_humHz = 23.0;
   int m_grit = 0;
   double m_gritV = 0.0;
   int m_lastWheel = -1;

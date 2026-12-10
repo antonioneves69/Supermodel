@@ -2777,6 +2777,7 @@ void CModel2::RunSrallycFfbFrame(void)
   s.carRub = pct("FFBSrallycCarRub", 12, 100);
   s.gear = pct("FFBSrallycGearShift", 70, 200);
   s.stones = pct("FFBSrallycStones", 55, 100);
+  s.gravel = pct("FFBSrallycGravel", 50, 100);
   s.mud = pct("FFBSrallycMud", 35, 100);
   s.grass = pct("FFBSrallycGrass", 40, 100);
   s.judder = pct("FFBSrallycJudder", 25, 100);
@@ -2786,7 +2787,7 @@ void CModel2::RunSrallycFfbFrame(void)
   int wheel = m_inputs && m_inputs->steering ? (int) m_inputs->steering->value : -1;
   CSrallycFfb::Output out = m_srallycFfb.Frame([this](uint32_t addr) { return ReadDword(addr, 0xFFFFFFFF); }, wheel,
                                                m_srallycBoard->BoardForce(), s);
-  m_srallycBoard->SetExtras(true, out.add, out.gameScale, out.vibrate);
+  m_srallycBoard->SetExtras(true, out.add, out.gameScale, out.vibrate, out.vibrateHz);
 }
 
 void CModel2::RunFrame(void)

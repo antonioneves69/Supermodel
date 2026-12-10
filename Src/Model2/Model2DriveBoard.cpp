@@ -336,19 +336,22 @@ void CModel2DriveBoard::SendFrameForces(void)
   // 63 the full force: x 2 to the -128..127 of a constant force
   int own = std::clamp((int) std::lround(force * 2.0f), -128, 127), vibrate = std::clamp((int) std::lround(swing * 4.0f), 0, 255);
   m_boardForce = own / 127.0f;
+  float hz = 0.0f;
   if (m_extrasOn)
   {
     own = std::clamp((int) std::lround((own * m_extrasScale) + m_extrasAdd * 127.0f), -128, 127);
-    vibrate = std::max(vibrate, (int) std::lround(m_extrasVibrate * 255.0f));
+    int extras = (int) std::lround(m_extrasVibrate * 255.0f);
+    if (extras > vibrate)
+      vibrate = extras, hz = m_extrasHz;
   }
   SendForce((INT8) own);
-  SendVibrate((UINT8) vibrate);
+  SendVibrate((UINT8) vibrate, hz);
 }
 
-void CModel2DriveBoard::SetExtras(bool on, float add, float scale, float vibrate)
+void CModel2DriveBoard::SetExtras(bool on, float add, float scale, float vibrate, float vibrateHz)
 {
   m_extrasOn = on;
-  m_extrasAdd = add, m_extrasScale = scale, m_extrasVibrate = std::clamp(vibrate, 0.0f, 1.0f);
+  m_extrasAdd = add, m_extrasScale = scale, m_extrasVibrate = std::clamp(vibrate, 0.0f, 1.0f), m_extrasHz = vibrateHz;
 }
 
 UINT8 CModel2DriveBoard::Read8(UINT32 addr)
@@ -425,15 +428,17 @@ void CModel2DriveBoard::SendForce(INT8 force)
   m_lastForce = force;
 }
 
-void CModel2DriveBoard::SendVibrate(UINT8 vibrate)
+void CModel2DriveBoard::SendVibrate(UINT8 vibrate, float hz)
 {
-  if (vibrate == m_lastVibrate || !m_inputs || !m_inputs->steering)
+  if ((vibrate == m_lastVibrate && (vibrate == 0 || hz == m_lastVibrateHz)) || !m_inputs || !m_inputs->steering)
     return;
   ForceFeedbackCmd ffCmd{};
   ffCmd.id = FFVibrate;
   ffCmd.force = (float) vibrate / 255.0f;
+  ffCmd.hz = hz;
   m_inputs->steering->SendForceFeedbackCmd(ffCmd);
   m_lastVibrate = vibrate;
+  m_lastVibrateHz = hz;
 }
 
 // The panel's light centring spring (Daytona's and Sega Rally's cabinets): PanelSpring percent of Sega Rally's

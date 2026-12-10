@@ -1540,7 +1540,7 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
     values.push_back(number(key));
   values.push_back(boolean("FFBSrallyc"));
   for (const char *key : { "FFBSrallycLanding", "FFBSrallycWallHit", "FFBSrallycWallScrape", "FFBSrallycCarHit", "FFBSrallycCarRub",
-                           "FFBSrallycCarShove", "FFBSrallycGearShift", "FFBSrallycStones", "FFBSrallycMud", "FFBSrallycGrass",
+                           "FFBSrallycCarShove", "FFBSrallycGearShift", "FFBSrallycStones", "FFBSrallycGravel", "FFBSrallycMud", "FFBSrallycGrass",
                            "FFBSrallycJudder", "FFBSrallycAir" })
     values.push_back(number(key));
   // The Sound, Emulation and network pages'
@@ -2618,6 +2618,7 @@ Util::Config::Node DefaultConfig()
   config.Set("FFBSrallycCarRub", 12u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycGearShift", 70u, "ForceFeedback", 0u, 200u);
   config.Set("FFBSrallycStones", 55u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBSrallycGravel", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycMud", 35u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycGrass", 40u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycJudder", 25u, "ForceFeedback", 0u, 100u);

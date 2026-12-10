@@ -1924,7 +1924,7 @@ namespace GameMenu
     SettingCheck(config, "FFBSrallyc", "EXTRAS force feedback", false);
     Wrapped("Added to the drive board's own force, from the game's state (as the Sega Rally PC port's FFB extras): "
             "a thud on landing, stronger the faster the fall; thuds on wall and car hits; a scrape grinding along a "
-            "wall; a rub and a shove while a rival leans on you (the game's own contact push); stones on dirt, a drag in mud, a hum on grass, a judder on tarmac while sliding; a push at each "
+            "wall; a rub and a shove while a rival leans on you (the game's own contact push); stones and a gravel buzz on dirt (faster sliding), a drag in mud, a hum on grass, a judder on tarmac while sliding; a push at each "
             "gear change; a lighter wheel in the air. Off: the drive board's force as the game sends it.");
     ImGui::BeginDisabled(!config["FFBSrallyc"].ValueAsDefault<bool>(false));
     SettingSlider(config, "FFBSrallycLanding", "Landings", 200, 0, 300, "%d %%");
@@ -1935,6 +1935,7 @@ namespace GameMenu
     SettingSlider(config, "FFBSrallycCarShove", "Car shove", 40, 0, 100, "%d %%");
     SettingSlider(config, "FFBSrallycGearShift", "Gear shift", 70, 0, 200, "%d %%");
     SettingSlider(config, "FFBSrallycStones", "Stones (dirt)", 55, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycGravel", "Gravel buzz (dirt)", 50, 0, 100, "%d %%");
     SettingSlider(config, "FFBSrallycMud", "Mud", 35, 0, 100, "%d %%");
     SettingSlider(config, "FFBSrallycGrass", "Grass hum", 40, 0, 100, "%d %%");
     SettingSlider(config, "FFBSrallycJudder", "Tarmac judder (sliding)", 25, 0, 100, "%d %%");

@@ -31,6 +31,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 
 namespace
@@ -75,7 +77,7 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
   if (read32(GAME_STATE) != 3)
   {
     m_sndLast = -1, m_gearLast = 0, m_wasAir = false, m_maxAir = 0, m_touching = false, m_airK = 1.0;
-    m_hum = m_wob = m_jud = m_rub = m_shove = m_scrape = 0.0;
+    m_hum = m_wob = m_jud = m_rub = m_shove = m_scrape = m_buzz = 0.0;
     m_lastWheel = wheel;
     return out;
   }
@@ -200,13 +202,13 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
     bool grounded = air < 4;
     bool lakeside = (read32(COURSE) & 3) == 3;
     double k = std::min(m_speed / 25.0, 1.0);
-    double hum = 0, stones = 0, wob = 0, jud = 0;
+    double hum = 0, stones = 0, wob = 0, jud = 0, gravel = 0;
     for (int i = 0; i < 16; i++)
     {
       if (!grounded || !(surf >> i & 1))
         continue;
       if (i == 6) hum = std::max(hum, s.grass / 100.0);
-      else if (i == 2 && !lakeside) stones = std::max(stones, s.stones / 100.0);
+      else if (i == 2 && !lakeside) stones = std::max(stones, s.stones / 100.0), gravel = s.gravel / 100.0;
       else if (i == 3 || i == 2) wob = std::max(wob, s.mud / 100.0);
       else if (i != 1) jud = std::max(jud, s.judder / 100.0);
     }
@@ -222,6 +224,14 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
     float slf = F(read32, SLIDE);
     double sl = (slf > 0 && slf < 5) ? std::min(slf / 0.2, 1.0) : 0.0;
     m_jud += (jud * sl * (0.5 + 0.5 * k) - m_jud) * 0.42;
+    // gravel: a buzz the wheel plays itself, 30 Hz rolling, up to 48 Hz and half as strong again in a full slide, its
+    // strength and pitch shaken every frame so it grinds rather than hums
+    double buzz = gravel * (0.5 + 0.5 * k) * (1.0 + 0.5 * sl) * (0.7 + 0.3 * Random());
+    m_buzz += (buzz - m_buzz) * 0.5;
+    m_buzzHz = 30.0 + 18.0 * sl + 8.0 * (Random() - 0.5);
+    // grass: the PC mod's 23 and 37 Hz hum, the one or the other a few frames at a time
+    if ((m_frame & 3) == 0)
+      m_humHz = Random() < 0.6 ? 23.0 : 37.0;
     // stones: a knock of one frame and back, more often sliding
     if (m_grit > 0)
       m_grit--;
@@ -279,7 +289,11 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
   bool odd = (m_frame & 1) != 0;
   if (!(dl >= 0 && dl < 1.5 * m_thudMs + 50))
   {
-    out.vibrate = float(std::min(m_hum, 1.0));
+    // the wheel's vibration: the stronger of the grass hum and the gravel buzz
+    struct { double amp, hz; } tex[2] = { { m_hum, m_humHz }, { m_buzz, m_buzzHz } };
+    for (const auto &x : tex)
+      if (x.amp > out.vibrate)
+        out.vibrate = float(std::min(x.amp, 1.0)), out.vibrateHz = float(x.hz);
     if (m_jud > 0.001)
       v += (odd ? 1 : -1) * m_jud;
     if (m_grit == 2)
@@ -298,5 +312,12 @@ CSrallycFfb::Output CSrallycFfb::Frame(const std::function<uint32_t(uint32_t)> &
   if (m_rub > 0)
     v += (odd ? -1 : 1) * m_rub;
   out.add = float(-v);
+  // SRALLYC_FFB_LOG=1 (environment): the parts every frame of a race, on stderr
+  static const bool log = getenv("SRALLYC_FFB_LOG") != nullptr;
+  if (log)
+    fprintf(stderr, "srallyc %llu speed %.1f slide %.2f surf %x air %u wall %u push %.3f | add %.3f scale %.2f vib %.2f %.0fHz (hum %.2f buzz %.2f) jud %.2f shove %.2f scrape %.2f\n",
+            (unsigned long long) m_frame, m_speed, (double) F(read32, SLIDE), read32(SURFACE) & 0xFFFF, air, read32(WALL),
+            std::sqrt(double(F(read32, CARS + 0x20)) * F(read32, CARS + 0x20) + double(F(read32, CARS + 0x28)) * F(read32, CARS + 0x28)),
+            out.add, out.gameScale, out.vibrate, out.vibrateHz, m_hum, m_buzz, m_jud, m_shove, m_scrape);
   return out;
 }
