@@ -353,6 +353,9 @@
     <ClCompile Include="..\Src\Model2\Model2DriveBoard.cpp">
       <Filter>Source Files\Model2</Filter>
     </ClCompile>
+    <ClCompile Include="..\Src\Model2\SrallycFfb.cpp">
+      <Filter>Source Files\Model2</Filter>
+    </ClCompile>
     <ClCompile Include="..\Src\Model2\Model2Outputs.cpp">
       <Filter>Source Files\Model2</Filter>
     </ClCompile>
@@ -941,6 +944,9 @@
       <Filter>Header Files\Model2</Filter>
     </ClInclude>
     <ClInclude Include="..\Src\Model2\Model2DriveBoard.h">
+      <Filter>Header Files\Model2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Src\Model2\SrallycFfb.h">
       <Filter>Header Files\Model2</Filter>
     </ClInclude>
     <ClInclude Include="..\Src\Model2\Model2Outputs.h">

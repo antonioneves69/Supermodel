@@ -334,8 +334,21 @@ void CModel2DriveBoard::SendFrameForces(void)
   m_lastWheel = wheel;
   float force = torque - brake * speed;
   // 63 the full force: x 2 to the -128..127 of a constant force
-  SendForce((INT8) std::clamp((int) std::lround(force * 2.0f), -128, 127));
-  SendVibrate((UINT8) std::clamp((int) std::lround(swing * 4.0f), 0, 255));
+  int own = std::clamp((int) std::lround(force * 2.0f), -128, 127), vibrate = std::clamp((int) std::lround(swing * 4.0f), 0, 255);
+  m_boardForce = own / 127.0f;
+  if (m_extrasOn)
+  {
+    own = std::clamp((int) std::lround((own * m_extrasScale) + m_extrasAdd * 127.0f), -128, 127);
+    vibrate = std::max(vibrate, (int) std::lround(m_extrasVibrate * 255.0f));
+  }
+  SendForce((INT8) own);
+  SendVibrate((UINT8) vibrate);
+}
+
+void CModel2DriveBoard::SetExtras(bool on, float add, float scale, float vibrate)
+{
+  m_extrasOn = on;
+  m_extrasAdd = add, m_extrasScale = scale, m_extrasVibrate = std::clamp(vibrate, 0.0f, 1.0f);
 }
 
 UINT8 CModel2DriveBoard::Read8(UINT32 addr)

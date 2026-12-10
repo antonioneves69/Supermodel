@@ -156,6 +156,7 @@ SRC_FILES = \
 	Src/Model2/Model2Comm.cpp \
 	Src/Model2/ClutchProgramSim.cpp \
 	Src/Model2/Model2DriveBoard.cpp \
+	Src/Model2/SrallycFfb.cpp \
 	Src/Model2/Model2Outputs.cpp \
 	Src/Model2/Model2WideScreen.cpp \
 	Src/Model2/Model2Video.cpp \

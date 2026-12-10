@@ -543,6 +543,7 @@ namespace GameMenu
 
   static void DrawDisplayPage(Util::Config::Node &config);
   static void DrawEnhancedForceFeedback(Util::Config::Node &config);
+  static void DrawSrallycExtras(Util::Config::Node &config);
 
   // --- What the game sends on the outputs (CModel3::WriteInputs, CBillBoard, CNetOutputs), as linuxloader shows it
 
@@ -1911,6 +1912,35 @@ namespace GameMenu
             "drive boards make up for. In percent of Sega Rally's strongest torque.");
     DrawDIPSwitches(config);
     DrawEnhancedForceFeedback(config);
+    DrawSrallycExtras(config);
+  }
+
+  // Sega Rally Championship's EXTRAS (Model2/SrallycFfb.h): read every frame, so applied at once
+  static void DrawSrallycExtras(Util::Config::Node &config)
+  {
+    if (s_game.name != "srallyc" && s_game.parent != "srallyc")
+      return;
+    Header("Sega Rally: EXTRAS");
+    SettingCheck(config, "FFBSrallyc", "EXTRAS force feedback", false);
+    Wrapped("Added to the drive board's own force, from the game's state (as the Sega Rally PC port's FFB extras): "
+            "a thud on landing, stronger the faster the fall; thuds on wall and car hits; a scrape grinding along a "
+            "wall; a rub and a shove while a rival leans on you (the game's own contact push); stones on dirt, a drag in mud, a hum on grass, a judder on tarmac while sliding; a push at each "
+            "gear change; a lighter wheel in the air. Off: the drive board's force as the game sends it.");
+    ImGui::BeginDisabled(!config["FFBSrallyc"].ValueAsDefault<bool>(false));
+    SettingSlider(config, "FFBSrallycLanding", "Landings", 200, 0, 300, "%d %%");
+    SettingSlider(config, "FFBSrallycWallHit", "Wall hits", 140, 0, 200, "%d %%");
+    SettingSlider(config, "FFBSrallycWallScrape", "Wall scrape", 30, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycCarHit", "Car hits", 160, 0, 200, "%d %%");
+    SettingSlider(config, "FFBSrallycCarRub", "Car rub", 12, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycCarShove", "Car shove", 40, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycGearShift", "Gear shift", 70, 0, 200, "%d %%");
+    SettingSlider(config, "FFBSrallycStones", "Stones (dirt)", 55, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycMud", "Mud", 35, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycGrass", "Grass hum", 40, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycJudder", "Tarmac judder (sliding)", 25, 0, 100, "%d %%");
+    SettingSlider(config, "FFBSrallycAir", "In the air", 25, 0, 100, "%d %% of the force");
+    ImGui::EndDisabled();
+    Wrapped("Applied at once. Each in percent of the full force; landings, hits and gear shift can go past it.");
   }
 
   // Sega Rally 2's ENHANCED force feedback (Model3/Srally2Ffb.h): read every frame, so applied at once

@@ -2303,6 +2303,54 @@ All settings are case sensitive.
 
     ----------------
 
+    Name:           FFBSrallyc
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-srallyc-extras, -no-ffb-srallyc-extras.
+
+    Description:    Sega Rally Championship (srallyc and its clones) only:
+                    EXTRAS, effects added to the drive board's own force from
+                    the game's RAM, as the Sega Rally PC port's FFB extras
+                    mod has them.  A thud on landing a jump (8 frames or more
+                    in the air), stronger the faster the car falls; the same
+                    thud on a wall hit (the game's wall flag or crash sound),
+                    away from the side hit, then a scrape while the car
+                    grinds along it; a thud on a rival's contact, from the
+                    game's own push on your car (its crash sound a backup),
+                    away from the rival, then a rub and the shove (the wheel
+                    pulled the way the rival pushes) while it leans on you;
+                    stones on dirt, a drag and squelch in mud (Lakeside's
+                    ground too), a hum on grass (the vibration effect), a
+                    judder on tarmac only while the car slides, nothing on
+                    Mountain's dirt slopes; a push and back at each gear
+                    change; the board's force lightened in the air.  Only in
+                    a race (not the attract mode, the menus or after game
+                    over).  Worked out once a frame, so the textures are at
+                    most 30 Hz.  false: the drive board's force alone.  Set
+                    in the settings menu's Force feedback page ("Sega Rally:
+                    EXTRAS"); applied at once.
+
+    ----------------
+
+    Name:           FFBSrallycLanding, FFBSrallycWallHit,
+                    FFBSrallycWallScrape, FFBSrallycCarHit, FFBSrallycCarRub,
+                    FFBSrallycCarShove, FFBSrallycGearShift,
+                    FFBSrallycStones, FFBSrallycMud, FFBSrallycGrass,
+                    FFBSrallycJudder, FFBSrallycAir
+
+    Argument:       Integers, percent of the full force: 200, 140, 30, 160,
+                    12, 40, 70, 55, 35, 40, 25 and 25 by default (landings,
+                    hits and gear shift up to 300 or 200, the rest 100).
+
+    Description:    FFBSrallyc's strengths, the PC mod's ffb_extras.ini values
+                    (landing, wall_hit, car_hit, car_rub, gear_shift, the
+                    surfaces' and air_weight); the wall scrape and the car
+                    shove are new.  FFBSrallycAir: the board's force in the
+                    air, in percent of its own.  ForceFeedbackGain and the
+                    limits per effect apply after them.
+
+    ----------------
+
     Name:           ForceFeedbackDevice
 
     Argument:       String: a joystick's name, as the input system gives it
