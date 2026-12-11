@@ -22,7 +22,7 @@
 /*
  * ScudFfb.cpp
  *
- * Scud Race's EXTRAS force feedback: see ScudFfb.h. Worked out in the
+ * Scud Race's ENHANCED force feedback: see ScudFfb.h. Worked out in the
  * telemetry's frame (the game's world mirrored: x the other way), so that the
  * car's right is up x forward.
  */

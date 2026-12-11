@@ -22,7 +22,7 @@
 /*
  * SrallycFfb.cpp
  *
- * Sega Rally Championship's EXTRAS force feedback: see SrallycFfb.h. Worked out
+ * Sega Rally Championship's ENHANCED force feedback: see SrallycFfb.h. Worked out
  * in the PC port's sign (positive pushes the wheel left), turned round at the
  * end.
  */

@@ -190,7 +190,7 @@ public:
   /*
    * SetExtras(on, add, scale, vibrate, vibrateHz, spring, rumble, judder):
    *
-   * Scud Race's EXTRAS force feedback (ScudFfb.h), once a frame before the
+   * Scud Race's ENHANCED force feedback (ScudFfb.h), once a frame before the
    * board's. on: the board's torque times scale, plus add (-1..1, + to the
    * right); the vibration vibrate (0..1) at vibrateHz when stronger than the
    * board's, which is scaled by rumble; the board's centring spring by
@@ -273,7 +273,7 @@ private:
   float m_enhancedForce;
   int m_enhancedDamper;
 
-  // SetExtras: added to the board's (Scud Race's EXTRAS)
+  // SetExtras: added to the board's (Scud Race's ENHANCED)
   bool m_extrasOn = false;
   float m_extrasAdd = 0.0f, m_extrasJudder = 0.0f, m_extrasScale = 1.0f, m_extrasVibrate = 0.0f, m_extrasHz = 0.0f;
   float m_extrasSpring = 1.0f, m_extrasRumble = 1.0f, m_boardForce = 0.0f, m_lastVibrateHz = 0.0f;

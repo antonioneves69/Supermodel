@@ -543,8 +543,8 @@ namespace GameMenu
 
   static void DrawDisplayPage(Util::Config::Node &config);
   static void DrawEnhancedForceFeedback(Util::Config::Node &config);
-  static void DrawSrallycExtras(Util::Config::Node &config);
-  static void DrawScudExtras(Util::Config::Node &config);
+  static void DrawSrallycEnhanced(Util::Config::Node &config);
+  static void DrawScudEnhanced(Util::Config::Node &config);
 
   // --- What the game sends on the outputs (CModel3::WriteInputs, CBillBoard, CNetOutputs), as linuxloader shows it
 
@@ -1913,18 +1913,18 @@ namespace GameMenu
             "drive boards make up for. In percent of Sega Rally's strongest torque.");
     DrawDIPSwitches(config);
     DrawEnhancedForceFeedback(config);
-    DrawSrallycExtras(config);
-    DrawScudExtras(config);
+    DrawSrallycEnhanced(config);
+    DrawScudEnhanced(config);
   }
 
-  // Scud Race's EXTRAS (Model3/ScudFfb.h): read every frame, so applied at once
-  static void DrawScudExtras(Util::Config::Node &config)
+  // Scud Race's ENHANCED (Model3/ScudFfb.h): read every frame, so applied at once
+  static void DrawScudEnhanced(Util::Config::Node &config)
   {
     if (s_game.name != "scud" && s_game.name != "scudau")
       return;
-    Header("Scud Race: EXTRAS");
-    // (ticked: the game's own torque to 0, EXTRAS's drift taking its place; Game force brings it back)
-    if (SettingCheck(config, "FFBScud", "EXTRAS force feedback", false) && config["FFBScud"].ValueAsDefault<bool>(false))
+    Header("Scud Race: ENHANCED");
+    // (ticked: the game's own torque to 0, ENHANCED's drift taking its place; Game force brings it back)
+    if (SettingCheck(config, "FFBScud", "ENHANCED force feedback", false) && config["FFBScud"].ValueAsDefault<bool>(false))
       config.Set("FFBScudGameForce", 0);
     Wrapped("Added to the drive board's own force during a race, from the player's car: a pull the way the car slides "
             "(counter-steer, on top of the game's own slide, never lighter) and the tyres' judder; thuds on car and "
@@ -1952,13 +1952,13 @@ namespace GameMenu
     Wrapped("Applied at once. Each in percent of the full force; hits and gear shift can go past it.");
   }
 
-  // Sega Rally Championship's EXTRAS (Model2/SrallycFfb.h): read every frame, so applied at once
-  static void DrawSrallycExtras(Util::Config::Node &config)
+  // Sega Rally Championship's ENHANCED (Model2/SrallycFfb.h): read every frame, so applied at once
+  static void DrawSrallycEnhanced(Util::Config::Node &config)
   {
     if (s_game.name != "srallyc" && s_game.parent != "srallyc")
       return;
-    Header("Sega Rally: EXTRAS");
-    SettingCheck(config, "FFBSrallyc", "EXTRAS force feedback", false);
+    Header("Sega Rally: ENHANCED");
+    SettingCheck(config, "FFBSrallyc", "ENHANCED force feedback", false);
     Wrapped("Added to the drive board's own force, from the game's state (as the Sega Rally PC port's FFB extras): "
             "a thud on landing, stronger the faster the fall; thuds on wall and car hits; a scrape grinding along a "
             "wall; a rub and a shove while a rival leans on you (the game's own contact push); stones and a gravel buzz on dirt (faster sliding), a drag in mud, a hum on grass, a judder on tarmac while sliding; a push at each "

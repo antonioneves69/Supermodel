@@ -2757,7 +2757,7 @@ void CModel2::BuildVideoFrame(bool tilemapsDrawn)
     c |= 0xFF000000;
 }
 
-// Sega Rally Championship's EXTRAS (SrallycFfb.h): from the frame's RAM, for the drive board's forces this frame.
+// Sega Rally Championship's ENHANCED (SrallycFfb.h): from the frame's RAM, for the drive board's forces this frame.
 // Read every frame, so the settings apply at once
 void CModel2::RunSrallycFfbFrame(void)
 {

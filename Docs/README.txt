@@ -2311,10 +2311,10 @@ All settings are case sensitive.
     Name:           FFBSrallyc
 
     Argument:       Boolean (false by default).  Command line:
-                    -ffb-srallyc-extras, -no-ffb-srallyc-extras.
+                    -ffb-srallyc-enhanced, -no-ffb-srallyc-enhanced.
 
     Description:    Sega Rally Championship (srallyc and its clones) only:
-                    EXTRAS, effects added to the drive board's own force from
+                    ENHANCED, effects added to the drive board's own force from
                     the game's RAM, as the Sega Rally PC port's FFB extras
                     mod has them.  A thud on landing a jump (8 frames or more
                     in the air), stronger the faster the car falls; the same
@@ -2338,7 +2338,7 @@ All settings are case sensitive.
                     played by the wheel at their own frequencies.  false: the
                     drive board's force alone.  Set
                     in the settings menu's Force feedback page ("Sega Rally:
-                    EXTRAS"); applied at once.
+                    ENHANCED"); applied at once.
 
     ----------------
 
@@ -2374,9 +2374,9 @@ All settings are case sensitive.
     Name:           FFBScud
 
     Argument:       Boolean (false by default).  Command line:
-                    -ffb-scud-extras, -no-ffb-scud-extras.
+                    -ffb-scud-enhanced, -no-ffb-scud-enhanced.
 
-    Description:    Scud Race (scud and scudau) only: EXTRAS, effects added
+    Description:    Scud Race (scud and scudau) only: ENHANCED, effects added
                     to the drive board's own force during a race, from the
                     player's car in the game's RAM: a pull the way the car
                     slides (counter-steer), growing with the slide angle, on
@@ -2398,7 +2398,7 @@ All settings are case sensitive.
                     and the buzz are the wheel's vibration effect, played
                     at their own frequencies.  false: the drive board's force
                     alone.  Set in the settings menu's Force feedback page
-                    ("Scud Race: EXTRAS"); applied at once.
+                    ("Scud Race: ENHANCED"); applied at once.
 
     ----------------
 
@@ -2415,13 +2415,13 @@ All settings are case sensitive.
 
     Description:    FFBScud's strengths.  FFBScudGameForce: the board's
                     torque (its slides and pushes) in a race, in percent,
-                    set to 0 when EXTRAS is ticked in the menu (the drift
+                    set to 0 when ENHANCED is ticked in the menu (the drift
                     taking its place; raised again to mix the two);
                     FFBScudCarShove and FFBScudCarRub: a rival alongside as
                     a pull or as a rumble (0 either for the other alone);
                     FFBScudSpring: its centring spring; FFBScudGameRumble:
                     its own fixed-interval rumble (0 leaves the surfaces to
-                    EXTRAS).  ForceFeedbackGain and the limits per effect
+                    ENHANCED).  ForceFeedbackGain and the limits per effect
                     apply after them.  SCUD_FFB_LOG=1 (environment) prints
                     the parts every frame of a race.
 

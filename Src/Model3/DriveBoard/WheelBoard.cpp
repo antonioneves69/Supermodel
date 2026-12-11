@@ -1048,7 +1048,7 @@ void CWheelBoard::UpdateForceFeedback(void)
   float hz = 0.0f;
   if (m_extrasOn)
   {
-    // Scud Race's EXTRAS: the board's torque scaled, the effects added; its rumble scaled, the textures' when stronger
+    // Scud Race's ENHANCED: the board's torque scaled, the effects added; its rumble scaled, the textures' when stronger
     int room = (int) std::lround(std::fabs(m_extrasJudder) * 127.0f);
     own = std::clamp((int) std::lround(own * m_extrasScale + m_extrasAdd * 127.0f), -127 + room, 127 - room);
     own = std::clamp(own + (int) std::lround(m_extrasJudder * 127.0f), -128, 127);

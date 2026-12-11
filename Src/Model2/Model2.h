@@ -405,7 +405,7 @@ private:
   // (CModel2DriveBoard), or the 2B/2C games' EPR-18261 board (Model 3's
   // CWheelBoard, simulated without its ROM). All answer on port D (Daytona: IN2)
   std::unique_ptr<CDriveBoard> m_wheelBoard;
-  // Sega Rally Championship's EXTRAS force feedback (FFBSrallyc, SrallycFfb.h) on its board, the frame's from RAM
+  // Sega Rally Championship's ENHANCED force feedback (FFBSrallyc, SrallycFfb.h) on its board, the frame's from RAM
   CModel2DriveBoard *m_srallycBoard = nullptr;
   CSrallycFfb m_srallycFfb;
   void RunSrallycFfbFrame(void);

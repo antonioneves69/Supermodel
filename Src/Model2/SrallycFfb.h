@@ -22,7 +22,7 @@
 /*
  * SrallycFfb.h
  *
- * Sega Rally Championship's EXTRAS force feedback (FFBSrallyc): effects added
+ * Sega Rally Championship's ENHANCED force feedback (FFBSrallyc): effects added
  * to the drive board's own force from the game's state, once a frame, as the
  * Sega Rally PC port's ffb_extras mod has them:
  *

@@ -2168,7 +2168,7 @@ void CModel3::RunFrame(void)
     }
 
     // The main board and the drive board have run their frames: Sega Rally 2's ENHANCED force feedback, and Scud
-    // Race's EXTRAS for the drive board's next frame
+    // Race's ENHANCED for the drive board's next frame
     RunEnhancedFfbFrame();
     RunScudFfbFrame();
 
@@ -2437,7 +2437,7 @@ void CModel3::RunEnhancedFfbFrame(void)
 }
 
 /*
- * Scud Race's EXTRAS force feedback (ScudFfb.h, the FFBScud setting): its effects worked out from the player's car in
+ * Scud Race's ENHANCED force feedback (ScudFfb.h, the FFBScud setting): its effects worked out from the player's car in
  * the game's RAM, added to the drive board's own (CWheelBoard::SetExtras) at the board's next frame. The settings
  * are read every frame: the in-game menu changes them as the game runs.
  */
@@ -3118,7 +3118,7 @@ Result CModel3::Init(const Game &game, const ROMSet &rom_set)
     m_forest->SetChampionship(m_config[CSrally2Forest::kChampionshipSetting].ValueAsDefault<bool>(false));
   }
 
-  // Sega Rally 2's ENHANCED force feedback and Scud Race's EXTRAS (with their drive boards: made once the board is, below)
+  // Sega Rally 2's ENHANCED force feedback and Scud Race's ENHANCED (with their drive boards: made once the board is, below)
   m_sr2Ffb.reset();
   m_scudFfb.reset();
 

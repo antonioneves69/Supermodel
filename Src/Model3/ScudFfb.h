@@ -22,7 +22,7 @@
 /*
  * ScudFfb.h
  *
- * Scud Race's EXTRAS force feedback (the FFBScud setting): effects added to
+ * Scud Race's ENHANCED force feedback (the FFBScud setting): effects added to
  * the drive board's own, worked out once a frame from the player's car in the
  * game's RAM (found in agent mode, 10 December 2026; the car table is the
  * telemetry decoder's, Src/Telemetry/Model3Games.cpp):
