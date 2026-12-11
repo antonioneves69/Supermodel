@@ -277,6 +277,7 @@ private:
   bool m_extrasOn = false;
   float m_extrasAdd = 0.0f, m_extrasJudder = 0.0f, m_extrasScale = 1.0f, m_extrasVibrate = 0.0f, m_extrasHz = 0.0f;
   float m_extrasSpring = 1.0f, m_extrasRumble = 1.0f, m_boardForce = 0.0f, m_lastVibrateHz = 0.0f;
+  float m_springFaded = -1.0f;   // the spring the wheel plays with the extras on, 0-255 (-1: not sent)
   UINT8 SpringSent(UINT8 val) const;
   void SendEffect(EForceFeedback id, float force);
 

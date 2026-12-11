@@ -1056,6 +1056,13 @@ void CWheelBoard::UpdateForceFeedback(void)
     int extras = (int) std::lround(m_extrasVibrate * 255.0f);
     if (extras > vibrate)
       vibrate = extras, hz = m_extrasHz;
+    // The centring spring faded to the game's, 255 in 0.35 s: Scud Race cuts its spring from 75 % to none in a frame
+    // as a power slide starts (and puts it back after), which kicked the wheel held against it
+    float target = SpringSent(m_lastSelfCenter);
+    float faded = m_springFaded < 0.0f ? target : m_springFaded + std::clamp(target - m_springFaded, -12.0f, 12.0f);
+    if (m_inputs && m_inputs->steering && (m_springFaded < 0.0f || std::lround(faded) != std::lround(m_springFaded)))
+      SendEffect(FFSelfCenter, std::lround(faded) / 255.0f);
+    m_springFaded = faded;
   }
   SendConstantForce((INT8) own);
   SendVibrate((UINT8) vibrate, hz);
@@ -1065,14 +1072,17 @@ void CWheelBoard::SetExtras(bool on, float add, float scale, float vibrate, floa
 {
   if (!on)
     add = 0.0f, judder = 0.0f, scale = 1.0f, vibrate = 0.0f, vibrateHz = 0.0f, spring = 1.0f, rumble = 1.0f;
-  bool springChanged = std::fabs(spring - m_extrasSpring) > 0.005f;
+  bool springChanged = std::fabs(spring - m_extrasSpring) > 0.005f || on != m_extrasOn;
   m_extrasOn = on;
   m_extrasAdd = add, m_extrasJudder = std::clamp(judder, -0.5f, 0.5f), m_extrasScale = scale, m_extrasVibrate = std::clamp(vibrate, 0.0f, 1.0f), m_extrasHz = vibrateHz;
   m_extrasRumble = rumble;
   m_extrasSpring = spring;
-  // The centring spring played again at its new strength
-  if (springChanged && !IsDisabled() && !m_enhanced && m_inputs && m_inputs->steering && m_lastSelfCenter != 0)
+  // The centring spring played again at its new strength (with the extras on, faded to it at the board's next frame)
+  if (on)
+    return;
+  if (springChanged && !IsDisabled() && !m_enhanced && m_inputs && m_inputs->steering)
     SendEffect(FFSelfCenter, SpringSent(m_lastSelfCenter) / 255.0f);
+  m_springFaded = -1.0f;
 }
 
 UINT8 CWheelBoard::SpringSent(UINT8 val) const
@@ -1212,6 +1222,7 @@ void CWheelBoard::SendStopAll(void)
   m_lastFriction   = 0;
   m_lastVibrate    = 0;
   m_lastDamper     = 0;
+  m_springFaded    = -1.0f;
 }
 
 void CWheelBoard::SendConstantForce(INT8 val)
@@ -1255,8 +1266,9 @@ void CWheelBoard::SendSelfCenter(UINT8 val)
 {
   if (val == m_lastSelfCenter)
     return;
-  if (m_enhanced)
+  if (m_enhanced || m_extrasOn)
   {
+    // (Scud Race's ENHANCED: the wheel's spring fades to it, in UpdateForceFeedback)
     m_lastSelfCenter = val;
     return;
   }

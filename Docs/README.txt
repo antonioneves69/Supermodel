@@ -2419,7 +2419,9 @@ All settings are case sensitive.
                     taking its place; raised again to mix the two);
                     FFBScudCarShove and FFBScudCarRub: a rival alongside as
                     a pull or as a rumble (0 either for the other alone);
-                    FFBScudSpring: its centring spring; FFBScudGameRumble:
+                    FFBScudSpring: its centring spring (faded in and out
+                    over a third of a second: the game cuts it as a drift
+                    starts, which kicked the wheel); FFBScudGameRumble:
                     its own fixed-interval rumble (0 leaves the surfaces to
                     ENHANCED).  ForceFeedbackGain and the limits per effect
                     apply after them.  SCUD_FFB_LOG=1 (environment) prints
