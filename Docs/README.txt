@@ -2265,11 +2265,16 @@ All settings are case sensitive.
                     one front wheel kicking the wheel to its side.  On a
                     landing, a front wheel down first kicks the wheel to its
                     side, and a nose-first landing thumps harder (with
-                    Impacts).  false: ENHANCED as it is.  Strengths:
-                    FFBEnhancedPlusSlope, FFBEnhancedPlusLoad and
-                    FFBEnhancedPlusKicks, percent, 50 by default (the side
-                    slope, the load, the kicks under one wheel); "PLUS:"
-                    sliders in the menu.  The
+                    Impacts).  Sliding on tarmac (asphalt or concrete), the
+                    tyres judder, from a 5 degree slide, full from 16,
+                    fading out as the car turns backwards, as the Sega Rally 1
+                    FFB mod's.
+                    false: ENHANCED as it is.  Strengths:
+                    FFBEnhancedPlusSlope, FFBEnhancedPlusLoad,
+                    FFBEnhancedPlusKicks and FFBEnhancedPlusSlide, percent,
+                    50 by default (the side slope, the load, the kicks under
+                    one wheel, the tarmac slide's judder); "PLUS:" sliders
+                    in the menu.  The
                     game simulates no drivetrain (its four wheel speeds are
                     one) and moves no weight under braking, so there is
                     nothing of either.  Applied at once.

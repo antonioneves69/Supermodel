@@ -2419,6 +2419,7 @@ void CModel3::RunEnhancedFfbFrame(void)
     t.plus_slope = percent("FFBEnhancedPlusSlope", 50);
     t.plus_load = percent("FFBEnhancedPlusLoad", 50);
     t.plus_kicks = percent("FFBEnhancedPlusKicks", 50);
+    t.plus_slide = percent("FFBEnhancedPlusSlide", 50);
     unsigned gas = Inputs->accelerator ? std::min<unsigned>(Inputs->accelerator->value, 255) : 0;
     unsigned brake = Inputs->brake ? std::min<unsigned>(Inputs->brake->value, 255) : 0;
     on = m_sr2Ffb->Frame(*this, t, std::min<unsigned>(Inputs->steering->value, 255), gas, brake, out);

@@ -1536,7 +1536,7 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
   values.push_back(boolean("FFBEnhancedPlus"));
   for (const char *key : { "FFBEnhancedSelfAligning", "FFBEnhancedRoad", "FFBEnhancedImpacts", "FFBEnhancedDamper",
                            "FFBEnhancedCentring", "FFBEnhancedContactDelay", "FFBEnhancedPlusSlope", "FFBEnhancedPlusLoad",
-                           "FFBEnhancedPlusKicks" })
+                           "FFBEnhancedPlusKicks", "FFBEnhancedPlusSlide" })
     values.push_back(number(key));
   values.push_back(boolean("FFBSrallyc"));
   for (const char *key : { "FFBSrallycLanding", "FFBSrallycWallHit", "FFBSrallycWallScrape", "FFBSrallycCarHit", "FFBSrallycCarRub",
@@ -2605,6 +2605,7 @@ Util::Config::Node DefaultConfig()
   config.Set("FFBEnhancedPlusSlope", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedPlusLoad", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedPlusKicks", 50u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBEnhancedPlusSlide", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedSelfAligning", 70u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedRoad", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBEnhancedImpacts", 70u, "ForceFeedback", 0u, 100u);
