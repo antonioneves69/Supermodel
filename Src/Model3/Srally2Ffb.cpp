@@ -458,7 +458,9 @@ FfbOut FfbModel::step(const FfbCar& car, const FfbTuning& t) {
 
     // ENHANCED PLUS: the tyres sliding on tarmac judder (as the Sega Rally 1 proxy's, there a 35 Hz square wave:
     // here the force goes once a frame, so every other frame, 29 Hz): from a 5 degree slide, full from 16, fading
-    // out going backwards; the wheels on asphalt or concrete only, growing with speed; none in the air
+    // out going backwards; the wheels on asphalt or concrete only, growing with speed (from none at a standstill to
+    // full at 200 km/h, the cars' top speed); none in the air; with the
+    // throttle: 40% lifted off, full floored (as Scud Race's)
     if (t.plus) {
         int tarmac = 0;
         for (int w = 0; w < 4; w++) {
@@ -469,8 +471,10 @@ FfbOut FfbModel::step(const FfbCar& car, const FfbTuning& t) {
         // (it went on through hits: cut while a wall's pull faded, it was gone for up to 1.7 s; and it
         // fades only from 90 degrees, as the car goes backwards: rotating a hairpin at full lock it went)
         const float spinning = 1.0f - smooth(1.6f, 2.4f, std::fabs(parts.beta));
+        slide_gas_ += 0.35f * (car.gas - slide_gas_);
         const float target = car.in_air ? 0.0f
-            : 0.5f * t.plus_slide * std::clamp((deg - 5.0f) / 11.0f, 0.0f, 1.0f) * spinning * (0.5f + 0.5f * pace) * (tarmac / 4.0f) * load_;
+            : 0.5f * t.plus_slide * std::clamp((deg - 5.0f) / 11.0f, 0.0f, 1.0f) * spinning * std::clamp(speed * 3.6f / 200.0f, 0.0f, 1.0f) * (tarmac / 4.0f) * load_ *
+              (0.4f + 0.6f * slide_gas_);
         slide_ += 0.15f * (target - slide_);
         if (slide_ < 0.002f && target == 0.0f) slide_ = 0;
         parts.slide = slide_ * (frames_ & 1 ? 1.0f : -1.0f);

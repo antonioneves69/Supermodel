@@ -162,8 +162,9 @@ CScudFfb::Output CScudFfb::Frame(const std::function<uint32_t(uint32_t)> &read32
     // the drift, fading out in a spin (60-90); growing with speed from 100 km/h to full at 300 (Scud's drifts are at
     // 150-300: full from 130 it was flat out too soon); with the
     // throttle: 40% lifted off, full floored (the rear tyres driven harder across the road)
+    // (none in the air: m_inAir from the last frame, the jump found below)
     m_gas += (std::clamp((double) gas, 0.0, 1.0) - m_gas) * 0.35;
-    double scrub = sliding ? s.scrub / 100.0 * 0.5 * std::clamp((a - 3.0) / 5.0, 0.0, 1.0) *
+    double scrub = sliding && !m_inAir ? s.scrub / 100.0 * 0.5 * std::clamp((a - 3.0) / 5.0, 0.0, 1.0) *
                              std::clamp((90.0 - a) / 30.0, 0.0, 1.0) * std::clamp((speed * 3.6 - 100.0) / 200.0, 0.0, 1.0) *
                              (0.4 + 0.6 * m_gas) : 0.0;
     m_scrub += (scrub - m_scrub) * 0.15;

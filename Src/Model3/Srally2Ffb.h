@@ -154,6 +154,7 @@ private:
     float camber_ = 0, susp_avg_ = 0, susp_[4] = {};
     float nose_ = 0;   // a landing: how much the front wheels came down ahead of the rear ones
     float slide_ = 0;  // the tarmac slide's judder, its strength (smoothed)
+    float slide_gas_ = 0;  // the accelerator for it, 0..1 (smoothed)
 };
 
 

@@ -2267,8 +2267,9 @@ All settings are case sensitive.
                     side, and a nose-first landing thumps harder (with
                     Impacts).  Sliding on tarmac (asphalt or concrete), the
                     tyres judder, from a 5 degree slide, full from 16,
-                    fading out as the car turns backwards, as the Sega Rally 1
-                    FFB mod's.
+                    fading out as the car turns backwards, growing with
+                    speed to full at 200 km/h, 40% lifting off,
+                    full floored, as the Sega Rally 1 FFB mod's.
                     false: ENHANCED as it is.  Strengths:
                     FFBEnhancedPlusSlope, FFBEnhancedPlusLoad,
                     FFBEnhancedPlusKicks and FFBEnhancedPlusSlide, percent,
@@ -2384,7 +2385,8 @@ All settings are case sensitive.
                     tyres juddering while they slide, either way (a square
                     wave in the force, as the Sega Rally 1 FFB mod's: from a
                     3 degree slide, full from 8; growing with speed from
-                    100 km/h to full at 300; lifting off, at 40%); a thud on
+                    100 km/h to full at 300; lifting off, at 40%; none in
+                    the air); a thud on
                     car and wall hits, the way the car was knocked (a car's
                     found from the rivals' places and the car's jolt: the
                     game gives car contact no impact); a scrape while
