@@ -2371,6 +2371,60 @@ All settings are case sensitive.
 
     ----------------
 
+    Name:           FFBScud
+
+    Argument:       Boolean (false by default).  Command line:
+                    -ffb-scud-extras, -no-ffb-scud-extras.
+
+    Description:    Scud Race (scud and scudau) only: EXTRAS, effects added
+                    to the drive board's own force during a race, from the
+                    player's car in the game's RAM: a pull the way the car
+                    slides (counter-steer), growing with the slide angle, on
+                    top of the game's own slide (never lighter), and the
+                    tyres juddering while they slide, either way (a square
+                    wave in the force, as the Sega Rally 1 FFB mod's: from a
+                    3 degree slide, full from 8; growing with speed from
+                    100 km/h to full at 300; lifting off, at 40%); a thud on
+                    car and wall hits, the way the car was knocked (a car's
+                    found from the rivals' places and the car's jolt: the
+                    game gives car contact no impact); a scrape while
+                    touching a wall; a shove (a pull away) and a rub (a
+                    rumble) from a rival
+                    alongside; a push
+                    at each gear change; a thump landing from a jump (the
+                    car in the air found by its falling at gravity); grass (a hum), the rough gutter by
+                    the walls (a rumble) and the orange run-off (a buzz)
+                    under the wheels, growing with speed.  The hum, the rumble
+                    and the buzz are the wheel's vibration effect, played
+                    at their own frequencies.  false: the drive board's force
+                    alone.  Set in the settings menu's Force feedback page
+                    ("Scud Race: EXTRAS"); applied at once.
+
+    ----------------
+
+    Name:           FFBScudDrift, FFBScudScrub, FFBScudCarHit,
+                    FFBScudWallHit, FFBScudWallScrape, FFBScudCarShove,
+                    FFBScudCarRub, FFBScudGearShift, FFBScudLanding,
+                    FFBScudGrass, FFBScudGutter, FFBScudRunoff,
+                    FFBScudGameForce, FFBScudSpring, FFBScudGameRumble
+
+    Argument:       Integers, percent of the full force: 35, 50, 150, 110,
+                    35, 40, 30, 50, 100, 45, 50, 40, 100, 100 and 100
+                    by default (the hits, the gear shift, the landings, the game force and its spring up
+                    to 200, the rest 100).
+
+    Description:    FFBScud's strengths.  FFBScudGameForce: the board's
+                    torque (its slides and pushes) in a race, in percent;
+                    FFBScudCarShove and FFBScudCarRub: a rival alongside as
+                    a pull or as a rumble (0 either for the other alone);
+                    FFBScudSpring: its centring spring; FFBScudGameRumble:
+                    its own fixed-interval rumble (0 leaves the surfaces to
+                    EXTRAS).  ForceFeedbackGain and the limits per effect
+                    apply after them.  SCUD_FFB_LOG=1 (environment) prints
+                    the parts every frame of a race.
+
+    ----------------
+
     Name:           ForceFeedbackDevice
 
     Argument:       String: a joystick's name, as the input system gives it

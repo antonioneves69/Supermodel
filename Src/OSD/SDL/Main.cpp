@@ -1543,6 +1543,11 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
                            "FFBSrallycCarShove", "FFBSrallycGearShift", "FFBSrallycStones", "FFBSrallycGravel", "FFBSrallycMud", "FFBSrallycGrass",
                            "FFBSrallycJudder", "FFBSrallycAir", "FFBSrallycGameForce" })
     values.push_back(number(key));
+  values.push_back(boolean("FFBScud"));
+  for (const char *key : { "FFBScudDrift", "FFBScudScrub", "FFBScudCarHit", "FFBScudWallHit", "FFBScudWallScrape",
+                           "FFBScudCarShove", "FFBScudCarRub", "FFBScudGearShift", "FFBScudLanding", "FFBScudGrass", "FFBScudGutter", "FFBScudRunoff",
+                           "FFBScudGameForce", "FFBScudSpring", "FFBScudGameRumble" })
+    values.push_back(number(key));
   // The Sound, Emulation and network pages'
   auto text = [](const char *key) { return std::make_pair(std::string(key), s_runtime_config[key].ValueAs<std::string>()); };
   for (const char *key : { "SoundVolume", "MusicVolume", "MasterVolumeModel1", "MasterVolumeModel2", "MasterVolumeModel3", "MasterVolumeSystem32",
@@ -2627,6 +2632,22 @@ Util::Config::Node DefaultConfig()
   config.Set("FFBSrallycCarShove", 40u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycWallScrape", 30u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycGameForce", 100u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBScud", false, "ForceFeedback");
+  config.Set("FFBScudDrift", 35u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudScrub", 50u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudCarHit", 150u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBScudWallHit", 110u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBScudWallScrape", 35u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudCarShove", 40u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudCarRub", 30u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudGearShift", 50u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBScudLanding", 100u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBScudGrass", 45u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudGutter", 50u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudRunoff", 40u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudGameForce", 100u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBScudSpring", 100u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBScudGameRumble", 100u, "ForceFeedback", 0u, 100u);
   // The drive board's DIP switches, per game (the in-game menu's Force Feedback page): switches 1 to 8, '1' ON, '0' OFF;
   // empty, the board's own (CDriveBoard::DIPSetting)
   config.Set<std::string>("DriveBoardDIP1", "", "ForceFeedback", "", "");
@@ -3348,6 +3369,8 @@ static ParsedCommandLine ParseCommandLine(int argc, char **argv)
     { "-no-ffb-enhanced-plus", { "FFBEnhancedPlus", false } },
     { "-ffb-srallyc-extras",  { "FFBSrallyc",       true } },
     { "-no-ffb-srallyc-extras", { "FFBSrallyc",     false } },
+    { "-ffb-scud-extras",     { "FFBScud",          true } },
+    { "-no-ffb-scud-extras",  { "FFBScud",          false } },
 #ifdef SUPERMODEL_WIN32
     { "-background-input",    { "BackgroundInput",  true } },
     { "-no-background-input", { "BackgroundInput",  false } },

@@ -1038,10 +1038,46 @@ void CWheelBoard::UpdateForceFeedback(void)
   // road is its torque on for 8 NMIs, off for 8, which the last torque of each frame keeps (on one frame, off the
   // next) and the strongest filled in (on all the time)
   if (m_twoPowerOutputs)
+  {
     SendMotorPowers();
-  else
-    SendConstantForce(m_constForce * m_servoGain / 0x7F);
-  SendVibrate(m_vibrate * m_servoGain / 0x7F);
+    SendVibrate(m_vibrate * m_servoGain / 0x7F);
+    return;
+  }
+  int own = m_constForce * m_servoGain / 0x7F, vibrate = m_vibrate * m_servoGain / 0x7F;
+  m_boardForce = own / 127.0f;
+  float hz = 0.0f;
+  if (m_extrasOn)
+  {
+    // Scud Race's EXTRAS: the board's torque scaled, the effects added; its rumble scaled, the textures' when stronger
+    int room = (int) std::lround(std::fabs(m_extrasJudder) * 127.0f);
+    own = std::clamp((int) std::lround(own * m_extrasScale + m_extrasAdd * 127.0f), -127 + room, 127 - room);
+    own = std::clamp(own + (int) std::lround(m_extrasJudder * 127.0f), -128, 127);
+    vibrate = std::clamp((int) std::lround(vibrate * m_extrasRumble), 0, 255);
+    int extras = (int) std::lround(m_extrasVibrate * 255.0f);
+    if (extras > vibrate)
+      vibrate = extras, hz = m_extrasHz;
+  }
+  SendConstantForce((INT8) own);
+  SendVibrate((UINT8) vibrate, hz);
+}
+
+void CWheelBoard::SetExtras(bool on, float add, float scale, float vibrate, float vibrateHz, float spring, float rumble, float judder)
+{
+  if (!on)
+    add = 0.0f, judder = 0.0f, scale = 1.0f, vibrate = 0.0f, vibrateHz = 0.0f, spring = 1.0f, rumble = 1.0f;
+  bool springChanged = std::fabs(spring - m_extrasSpring) > 0.005f;
+  m_extrasOn = on;
+  m_extrasAdd = add, m_extrasJudder = std::clamp(judder, -0.5f, 0.5f), m_extrasScale = scale, m_extrasVibrate = std::clamp(vibrate, 0.0f, 1.0f), m_extrasHz = vibrateHz;
+  m_extrasRumble = rumble;
+  m_extrasSpring = spring;
+  // The centring spring played again at its new strength
+  if (springChanged && !IsDisabled() && !m_enhanced && m_inputs && m_inputs->steering && m_lastSelfCenter != 0)
+    SendEffect(FFSelfCenter, SpringSent(m_lastSelfCenter) / 255.0f);
+}
+
+UINT8 CWheelBoard::SpringSent(UINT8 val) const
+{
+  return m_extrasSpring == 1.0f ? val : (UINT8) std::clamp((int) std::lround(val * m_extrasSpring), 0, 255);
 }
 
 void CWheelBoard::SendMotorPowers(void)
@@ -1233,7 +1269,7 @@ void CWheelBoard::SendSelfCenter(UINT8 val)
 
   ForceFeedbackCmd ffCmd;
   ffCmd.id = FFSelfCenter;
-  ffCmd.force = (float)val / 255.0f;
+  ffCmd.force = (float)SpringSent(val) / 255.0f;
 
   m_inputs->steering->SendForceFeedbackCmd(ffCmd);
 
@@ -1265,9 +1301,9 @@ void CWheelBoard::SendFriction(UINT8 val)
   m_lastFriction = val;
 }
 
-void CWheelBoard::SendVibrate(UINT8 val)
+void CWheelBoard::SendVibrate(UINT8 val, float hz)
 {
-  if (val == m_lastVibrate)
+  if (val == m_lastVibrate && (val == 0 || hz == m_lastVibrateHz))
     return;
   if (m_enhanced)
   {
@@ -1284,9 +1320,11 @@ void CWheelBoard::SendVibrate(UINT8 val)
   ForceFeedbackCmd ffCmd;
   ffCmd.id = FFVibrate;
   ffCmd.force = (float)val / 255.0f;
+  ffCmd.hz = hz;
   m_inputs->steering->SendForceFeedbackCmd(ffCmd);
 
   m_lastVibrate = val;
+  m_lastVibrateHz = hz;
 }
 
 void CWheelBoard::SendDamper(UINT8 val)

@@ -544,6 +544,7 @@ namespace GameMenu
   static void DrawDisplayPage(Util::Config::Node &config);
   static void DrawEnhancedForceFeedback(Util::Config::Node &config);
   static void DrawSrallycExtras(Util::Config::Node &config);
+  static void DrawScudExtras(Util::Config::Node &config);
 
   // --- What the game sends on the outputs (CModel3::WriteInputs, CBillBoard, CNetOutputs), as linuxloader shows it
 
@@ -1913,6 +1914,39 @@ namespace GameMenu
     DrawDIPSwitches(config);
     DrawEnhancedForceFeedback(config);
     DrawSrallycExtras(config);
+    DrawScudExtras(config);
+  }
+
+  // Scud Race's EXTRAS (Model3/ScudFfb.h): read every frame, so applied at once
+  static void DrawScudExtras(Util::Config::Node &config)
+  {
+    if (s_game.name != "scud" && s_game.name != "scudau")
+      return;
+    Header("Scud Race: EXTRAS");
+    SettingCheck(config, "FFBScud", "EXTRAS force feedback", false);
+    Wrapped("Added to the drive board's own force during a race, from the player's car: a pull the way the car slides "
+            "(counter-steer, on top of the game's own slide, never lighter) and the tyres' judder; thuds on car and "
+            "wall hits, a scrape along walls, a shove from a rival alongside; a push at each gear change; a thump on "
+            "landing from a jump; grass, the "
+            "gutter by the walls and the run-off under the wheels. Off: the drive board's force as the game sends it.");
+    ImGui::BeginDisabled(!config["FFBScud"].ValueAsDefault<bool>(false));
+    SettingSlider(config, "FFBScudGameForce", "Game force (its torque)", 100, 0, 200, "%d %% of its own");
+    SettingSlider(config, "FFBScudSpring", "Game centring spring", 100, 0, 200, "%d %% of its own");
+    SettingSlider(config, "FFBScudGameRumble", "Game rumble", 100, 0, 100, "%d %% of its own");
+    SettingSlider(config, "FFBScudDrift", "Drift (counter-steer pull)", 35, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudScrub", "Slide judder (tyres)", 50, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudCarHit", "Car hits", 150, 0, 200, "%d %%");
+    SettingSlider(config, "FFBScudWallHit", "Wall hits", 110, 0, 200, "%d %%");
+    SettingSlider(config, "FFBScudWallScrape", "Wall scrape", 35, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudCarShove", "Car shove (pull)", 40, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudCarRub", "Car rub (rumble)", 30, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudGearShift", "Gear shift", 50, 0, 200, "%d %%");
+    SettingSlider(config, "FFBScudLanding", "Landings", 100, 0, 200, "%d %%");
+    SettingSlider(config, "FFBScudGrass", "Grass hum", 45, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudGutter", "Gutter rumble (by the walls)", 50, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudRunoff", "Run-off buzz", 40, 0, 100, "%d %%");
+    ImGui::EndDisabled();
+    Wrapped("Applied at once. Each in percent of the full force; hits and gear shift can go past it.");
   }
 
   // Sega Rally Championship's EXTRAS (Model2/SrallycFfb.h): read every frame, so applied at once
