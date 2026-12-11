@@ -2408,13 +2408,15 @@ All settings are case sensitive.
                     FFBScudGrass, FFBScudGutter, FFBScudRunoff,
                     FFBScudGameForce, FFBScudSpring, FFBScudGameRumble
 
-    Argument:       Integers, percent of the full force: 35, 50, 150, 110,
+    Argument:       Integers, percent of the full force: 100, 50, 150, 110,
                     35, 40, 30, 50, 100, 45, 50, 40, 100, 100 and 100
                     by default (the hits, the gear shift, the landings, the game force and its spring up
                     to 200, the rest 100).
 
     Description:    FFBScud's strengths.  FFBScudGameForce: the board's
-                    torque (its slides and pushes) in a race, in percent;
+                    torque (its slides and pushes) in a race, in percent,
+                    set to 0 when EXTRAS is ticked in the menu (the drift
+                    taking its place; raised again to mix the two);
                     FFBScudCarShove and FFBScudCarRub: a rival alongside as
                     a pull or as a rumble (0 either for the other alone);
                     FFBScudSpring: its centring spring; FFBScudGameRumble:

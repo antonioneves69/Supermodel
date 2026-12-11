@@ -2454,7 +2454,7 @@ void CModel3::RunScudFfbFrame(void)
   }
   auto pct = [this](const char *key, unsigned fallback, unsigned max) { return (int) std::min(m_config[key].ValueAsDefault<unsigned>(fallback), max); };
   CScudFfb::Settings s;
-  s.drift = pct("FFBScudDrift", 35, 100);
+  s.drift = pct("FFBScudDrift", 100, 100);
   s.scrub = pct("FFBScudScrub", 50, 100);
   s.carHit = pct("FFBScudCarHit", 150, 200);
   s.wallHit = pct("FFBScudWallHit", 110, 200);

@@ -1923,17 +1923,20 @@ namespace GameMenu
     if (s_game.name != "scud" && s_game.name != "scudau")
       return;
     Header("Scud Race: EXTRAS");
-    SettingCheck(config, "FFBScud", "EXTRAS force feedback", false);
+    // (ticked: the game's own torque to 0, EXTRAS's drift taking its place; Game force brings it back)
+    if (SettingCheck(config, "FFBScud", "EXTRAS force feedback", false) && config["FFBScud"].ValueAsDefault<bool>(false))
+      config.Set("FFBScudGameForce", 0);
     Wrapped("Added to the drive board's own force during a race, from the player's car: a pull the way the car slides "
             "(counter-steer, on top of the game's own slide, never lighter) and the tyres' judder; thuds on car and "
             "wall hits, a scrape along walls, a shove from a rival alongside; a push at each gear change; a thump on "
             "landing from a jump; grass, the "
-            "gutter by the walls and the run-off under the wheels. Off: the drive board's force as the game sends it.");
+            "gutter by the walls and the run-off under the wheels. Ticking it sets Game force to 0 (the drift takes its "
+            "place; raise it to mix them). Off: the drive board's force as the game sends it.");
     ImGui::BeginDisabled(!config["FFBScud"].ValueAsDefault<bool>(false));
     SettingSlider(config, "FFBScudGameForce", "Game force (its torque)", 100, 0, 200, "%d %% of its own");
     SettingSlider(config, "FFBScudSpring", "Game centring spring", 100, 0, 200, "%d %% of its own");
     SettingSlider(config, "FFBScudGameRumble", "Game rumble", 100, 0, 100, "%d %% of its own");
-    SettingSlider(config, "FFBScudDrift", "Drift (counter-steer pull)", 35, 0, 100, "%d %%");
+    SettingSlider(config, "FFBScudDrift", "Drift (counter-steer pull)", 100, 0, 100, "%d %%");
     SettingSlider(config, "FFBScudScrub", "Slide judder (tyres)", 50, 0, 100, "%d %%");
     SettingSlider(config, "FFBScudCarHit", "Car hits", 150, 0, 200, "%d %%");
     SettingSlider(config, "FFBScudWallHit", "Wall hits", 110, 0, 200, "%d %%");

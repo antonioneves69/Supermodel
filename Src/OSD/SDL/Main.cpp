@@ -2633,7 +2633,7 @@ Util::Config::Node DefaultConfig()
   config.Set("FFBSrallycWallScrape", 30u, "ForceFeedback", 0u, 100u);
   config.Set("FFBSrallycGameForce", 100u, "ForceFeedback", 0u, 200u);
   config.Set("FFBScud", false, "ForceFeedback");
-  config.Set("FFBScudDrift", 35u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBScudDrift", 100u, "ForceFeedback", 0u, 100u);
   config.Set("FFBScudScrub", 50u, "ForceFeedback", 0u, 100u);
   config.Set("FFBScudCarHit", 150u, "ForceFeedback", 0u, 200u);
   config.Set("FFBScudWallHit", 110u, "ForceFeedback", 0u, 200u);
