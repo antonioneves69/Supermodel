@@ -1548,6 +1548,10 @@ static bool SaveMenuSettings(const std::string &game, bool forGame)
                            "FFBScudCarShove", "FFBScudCarRub", "FFBScudGearShift", "FFBScudLanding", "FFBScudGrass", "FFBScudGutter", "FFBScudRunoff",
                            "FFBScudGameForce", "FFBScudSpring", "FFBScudGameRumble" })
     values.push_back(number(key));
+  values.push_back(boolean("FFBDirt"));
+  for (const char *key : { "FFBDirtCentring", "FFBDirtSlide", "FFBDirtBumps", "FFBDirtLanding", "FFBDirtWallHit", "FFBDirtCarHit",
+                           "FFBDirtGameForce", "FFBDirtSpring", "FFBDirtGameRumble" })
+    values.push_back(number(key));
   // The Sound, Emulation and network pages'
   auto text = [](const char *key) { return std::make_pair(std::string(key), s_runtime_config[key].ValueAs<std::string>()); };
   for (const char *key : { "SoundVolume", "MusicVolume", "MasterVolumeModel1", "MasterVolumeModel2", "MasterVolumeModel3", "MasterVolumeSystem32",
@@ -2648,6 +2652,16 @@ Util::Config::Node DefaultConfig()
   config.Set("FFBScudGameForce", 100u, "ForceFeedback", 0u, 200u);
   config.Set("FFBScudSpring", 100u, "ForceFeedback", 0u, 200u);
   config.Set("FFBScudGameRumble", 100u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBDirt", false, "ForceFeedback");
+  config.Set("FFBDirtCentring", 80u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBDirtSlide", 80u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBDirtBumps", 80u, "ForceFeedback", 0u, 100u);
+  config.Set("FFBDirtLanding", 100u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBDirtWallHit", 100u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBDirtCarHit", 100u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBDirtGameForce", 0u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBDirtSpring", 0u, "ForceFeedback", 0u, 200u);
+  config.Set("FFBDirtGameRumble", 0u, "ForceFeedback", 0u, 100u);
   // The drive board's DIP switches, per game (the in-game menu's Force Feedback page): switches 1 to 8, '1' ON, '0' OFF;
   // empty, the board's own (CDriveBoard::DIPSetting)
   config.Set<std::string>("DriveBoardDIP1", "", "ForceFeedback", "", "");
@@ -3371,6 +3385,8 @@ static ParsedCommandLine ParseCommandLine(int argc, char **argv)
     { "-no-ffb-srallyc-enhanced", { "FFBSrallyc",     false } },
     { "-ffb-scud-enhanced",     { "FFBScud",          true } },
     { "-no-ffb-scud-enhanced",  { "FFBScud",          false } },
+    { "-ffb-dirt-enhanced",     { "FFBDirt",          true } },
+    { "-no-ffb-dirt-enhanced",  { "FFBDirt",          false } },
 #ifdef SUPERMODEL_WIN32
     { "-background-input",    { "BackgroundInput",  true } },
     { "-no-background-input", { "BackgroundInput",  false } },

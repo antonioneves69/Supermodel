@@ -1064,6 +1064,10 @@ void CWheelBoard::UpdateForceFeedback(void)
       SendEffect(FFSelfCenter, std::lround(faded) / 255.0f);
     m_springFaded = faded;
   }
+  // DIRT_FFB_LOG=1 (environment): what the wheel is sent each frame with the extras on, on stderr
+  static const bool log = getenv("DIRT_FFB_LOG") != nullptr;
+  if (log && m_extrasOn)
+    fprintf(stderr, "wheel const %+d vibrate %d %.0fHz spring %.0f gain %d\n", own, vibrate, hz, m_springFaded, m_servoGain);
   SendConstantForce((INT8) own);
   SendVibrate((UINT8) vibrate, hz);
 }
